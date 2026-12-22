@@ -1,83 +1,139 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#14213d">
-<meta name="description" content="MYCEM Digital Library - academic resources and learning links">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icon-192.png">
-<title>MYCEM Digital Library</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f5f9;color:#14213d}
-header{background:#14213d;color:white;text-align:center;padding:28px 16px}
-header h1{color:#e6c66f;margin:0 0 8px;font-size:clamp(22px,5vw,32px)}
-header p{margin:6px 0;color:#eef2f8}
-main{max-width:900px;margin:24px auto;padding:0 16px}
-.topline{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-#search{width:100%;padding:14px;border:1px solid #ccd3df;border-radius:12px;font-size:16px;margin:14px 0}
-#installBtn{display:none;background:#e6c66f;color:#14213d;border:0;border-radius:10px;padding:12px 16px;font-weight:bold;cursor:pointer}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.card{display:block;background:white;padding:20px;border-radius:14px;text-decoration:none;color:#14213d;box-shadow:0 3px 12px #00000010;border:1px solid #e8ebf1}
-.card .emoji{font-size:28px}.card h3{margin:10px 0 6px}.card p{color:#657187;font-size:13px;margin:0}
-footer{text-align:center;padding:26px;color:#657187;font-size:13px}
-.note{font-size:13px;color:#657187}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#142b50">
+  <meta name="description" content="MYCEM Digital Library - academic resources, research support and library services.">
+  <title>MYCEM Digital Library</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="MYCEM Library">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <style>
+    :root { --navy:#142b50; --navy2:#203d68; --gold:#d7b65d; --ink:#172033; --muted:#64748b; --bg:#f4f6fa; --line:#e4e9f1; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Arial,Helvetica,sans-serif; background:var(--bg); color:var(--ink); }
+    header { background:linear-gradient(135deg,var(--navy),var(--navy2)); color:white; padding:28px 18px 24px; text-align:center; }
+    .crest { width:54px;height:54px;border:2px solid var(--gold);border-radius:16px;display:grid;place-items:center;margin:0 auto 10px;color:var(--gold);font-weight:800;font-size:22px; }
+    header h1 { margin:0; letter-spacing:1.2px; font-size:25px; }
+    header .sub { color:#f0d991; font-weight:700; letter-spacing:2px; font-size:13px; margin-top:6px; }
+    header p { color:#e4eaf4; font-size:13px; margin:10px 0 0; }
+    main { max-width:980px; margin:0 auto; padding:18px 14px 38px; }
+    .search-wrap { margin:-2px 0 22px; }
+    #search { width:100%; padding:14px 16px; border:1px solid var(--line); border-radius:13px; font-size:15px; outline:none; background:white; box-shadow:0 3px 12px #142b500c; }
+    #search:focus { border-color:var(--gold); box-shadow:0 0 0 3px #d7b65d30; }
+    .section { margin:24px 0; }
+    .section h2 { font-size:17px; color:var(--navy); margin:0 0 12px; display:flex; align-items:center; gap:9px; }
+    .section h2:before { content:""; width:5px; height:19px; background:var(--gold); border-radius:5px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:11px; }
+    .card { display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--ink); background:white; border:1px solid var(--line); border-radius:14px; padding:15px; min-height:82px; box-shadow:0 3px 12px #142b5008; transition:transform .15s,border-color .15s; }
+    .card:hover { transform:translateY(-2px); border-color:var(--gold); }
+    .ico { width:42px;height:42px; flex:0 0 42px; border-radius:12px; display:grid;place-items:center;background:#edf2f9;color:var(--navy);font-size:20px; }
+    .card strong { display:block; font-size:14px; line-height:1.3; }
+    .card small { display:block; color:var(--muted); font-size:11px; margin-top:4px; line-height:1.35; }
+    .contact { background:white; border:1px solid var(--line); border-radius:16px; padding:18px; }
+    .contact strong { color:var(--navy); }
+    .contact p { margin:7px 0; font-size:14px; line-height:1.5; }
+    .contact a { color:#174d91; }
+    .install { display:none; width:100%; border:0; border-radius:12px; padding:13px; background:var(--gold); color:#18243a; font-weight:700; font-size:14px; margin:8px 0 0; }
+    footer { text-align:center; color:#7b8798; font-size:11px; padding:18px; }
+    .empty { display:none; color:var(--muted); text-align:center; padding:20px; }
+    @media(min-width:700px){ header{padding:34px 18px 30px;} header h1{font-size:30px;} main{padding-top:24px;} }
+  </style>
 </head>
 <body>
-<header>
-  <h1>MYCEM DIGITAL LIBRARY</h1>
-  <p>Mysore College of Engineering and Management</p>
-  <p>Knowledge for Everyone</p>
-</header>
-<main>
-  <div class="topline">
-    <div><h2>Library Resources</h2><div class="note">Academic resources in one place</div></div>
-    <button id="installBtn">Install App</button>
-  </div>
-  <input id="search" type="search" placeholder="Search library resources..." aria-label="Search resources">
-  <section class="grid" id="resources">
-    <a class="card" href="https://ndl.iitkgp.ac.in/"><div class="emoji">📚</div><h3>National Digital Library</h3><p>Digital learning resources</p></a>
-    <a class="card" href="https://nptel.ac.in/"><div class="emoji">🎓</div><h3>NPTEL</h3><p>Online technical courses</p></a>
-    <a class="card" href="https://swayam.gov.in/"><div class="emoji">📖</div><h3>SWAYAM</h3><p>Online education platform</p></a>
-    <a class="card" href="https://www.vtu.ac.in/"><div class="emoji">🏛️</div><h3>VTU Resources</h3><p>University information and resources</p></a>
-    <a class="card" href="https://scholar.google.com/"><div class="emoji">🔍</div><h3>Google Scholar</h3><p>Research articles and publications</p></a>
-    <a class="card" href="https://doaj.org/"><div class="emoji">📰</div><h3>Open Access Journals</h3><p>Discover scholarly journals</p></a>
-  </section>
-</main>
-<footer>MYCEM Library | Mysuru</footer>
-<script>
-const search = document.getElementById("search");
-search.addEventListener("input", () => {
-  const q = search.value.toLowerCase();
-  document.querySelectorAll(".card").forEach(card => {
-    card.style.display = card.innerText.toLowerCase().includes(q) ? "block" : "none";
-  });
-});
+  <header>
+    <div class="crest">M</div>
+    <h1>MYCEM</h1>
+    <div class="sub">DIGITAL LIBRARY</div>
+    <p>Knowledge • Research • Learning</p>
+  </header>
+  <main>
+    <div class="search-wrap">
+      <input id="search" type="search" placeholder="Search resources and library services..." aria-label="Search resources">
+      <button class="install" id="installBtn">Install MYCEM Digital Library</button>
+    </div>
 
-let installPrompt;
-const installBtn = document.getElementById("installBtn");
-window.addEventListener("beforeinstallprompt", event => {
-  event.preventDefault();
-  installPrompt = event;
-  installBtn.style.display = "inline-block";
-});
-installBtn.addEventListener("click", async () => {
-  if (!installPrompt) return;
-  installPrompt.prompt();
-  await installPrompt.userChoice;
-  installPrompt = null;
-  installBtn.style.display = "none";
-});
-window.addEventListener("appinstalled", () => {
-  installBtn.style.display = "none";
-});
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(err => console.log("Service worker:", err));
-  });
-}
-</script>
+    <section class="section">
+      <h2>VTU Academic Resources</h2>
+      <div class="grid">
+        <a class="card" href="https://drive.google.com/drive/folders/12HtKFy_1EmrbPveJWIYhRc18LzCkMN3F?usp=sharing" target="_blank" rel="noopener"><span class="ico">📄</span><span><strong>Previous Year Question Papers</strong><small>Access question papers through Google Drive</small></span></a>
+        <a class="card" href="https://access.vtuconsortium.com/mycem" target="_blank" rel="noopener"><span class="ico">📚</span><span><strong>VTU Consortium</strong><small>Institutional e-resources access</small></span></a>
+        <a class="card" href="https://vtu.ac.in/" target="_blank" rel="noopener"><span class="ico">🎓</span><span><strong>VTU Official Website</strong><small>University notices and academic information</small></span></a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Research Support Services</h2>
+      <div class="grid">
+        <a class="card" href="https://forms.gle/pUy2u5LU8HizvguZ9" target="_blank" rel="noopener"><span class="ico">✓</span><span><strong>Drillbit Plagiarism Check Request</strong><small>Submit a plagiarism-check request</small></span></a>
+        <a class="card" href="https://forms.gle/ALzBMwrcMiNnoyGd6" target="_blank" rel="noopener"><span class="ico">🔎</span><span><strong>Research Paper Request</strong><small>Request an article or research paper</small></span></a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Open Access & Learning Databases</h2>
+      <div class="grid">
+        <a class="card" href="https://ndl.iitkgp.ac.in/" target="_blank" rel="noopener"><span class="ico">🇮🇳</span><span><strong>National Digital Library of India</strong><small>Books, articles, videos and learning materials</small></span></a>
+        <a class="card" href="https://nptel.ac.in/" target="_blank" rel="noopener"><span class="ico">▶</span><span><strong>NPTEL</strong><small>Online courses and video lectures</small></span></a>
+        <a class="card" href="https://swayam.gov.in/" target="_blank" rel="noopener"><span class="ico">🌐</span><span><strong>SWAYAM</strong><small>Online courses and certifications</small></span></a>
+        <a class="card" href="https://scholar.google.com/" target="_blank" rel="noopener"><span class="ico">G</span><span><strong>Google Scholar</strong><small>Search scholarly literature</small></span></a>
+        <a class="card" href="https://doaj.org/" target="_blank" rel="noopener"><span class="ico">📖</span><span><strong>DOAJ</strong><small>Directory of Open Access Journals</small></span></a>
+        <a class="card" href="https://shodhganga.inflibnet.ac.in/" target="_blank" rel="noopener"><span class="ico">🎓</span><span><strong>Shodhganga</strong><small>Indian theses and dissertations</small></span></a>
+        <a class="card" href="https://oatd.org/" target="_blank" rel="noopener"><span class="ico">📑</span><span><strong>Open Access Theses</strong><small>Research theses from around the world</small></span></a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Ask the Librarian</h2>
+      <div class="contact">
+        <p><strong>Vidyasagar R J</strong><br>Librarian, MYCEM</p>
+        <p>Email: <a href="mailto:Librarian@mycem.edu.in">Librarian@mycem.edu.in</a></p>
+        <p><a href="mailto:Librarian@mycem.edu.in?subject=MYCEM%20Library%20Enquiry">Send an enquiry to the Librarian →</a></p>
+      </div>
+    </section>
+    <p class="empty" id="empty">No matching resources found.</p>
+  </main>
+  <footer>MYCEM Digital Library • Mysore College of Engineering and Management</footer>
+  <script>
+    const search = document.getElementById('search');
+    const cards = [...document.querySelectorAll('.card')];
+    const empty = document.getElementById('empty');
+    search.addEventListener('input', () => {
+      const q = search.value.trim().toLowerCase();
+      let visible = 0;
+      cards.forEach(card => {
+        const show = card.innerText.toLowerCase().includes(q);
+        card.style.display = show ? 'flex' : 'none';
+        if (show) visible++;
+      });
+      empty.style.display = visible ? 'none' : 'block';
+      document.querySelectorAll('.section').forEach(section => {
+        const hasVisible = [...section.querySelectorAll('.card')].some(c => c.style.display !== 'none');
+        section.style.display = hasVisible ? 'block' : 'none';
+      });
+    });
+
+    let installPrompt;
+    const installBtn = document.getElementById('installBtn');
+    window.addEventListener('beforeinstallprompt', (event) => {
+      event.preventDefault();
+      installPrompt = event;
+      installBtn.style.display = 'block';
+    });
+    installBtn.addEventListener('click', async () => {
+      if (!installPrompt) return;
+      installPrompt.prompt();
+      await installPrompt.userChoice;
+      installPrompt = null;
+      installBtn.style.display = 'none';
+    });
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(console.error));
+    }
+  </script>
 </body>
 </html>
