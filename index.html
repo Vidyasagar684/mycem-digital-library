@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#102747;--navy2:#18395f;--gold:#d7b65d;--gold2:#f0d991;--ink:#17263b;--muted:#66758a;--paper:#f5f7fa;--line:#e3e9f0;--white:#fff;--shadow:0 14px 38px rgba(16,39,71,.09)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",Arial,sans-serif}a{color:inherit}
@@ -28,6 +28,37 @@ main{max-width:1180px;margin:auto;padding:30px 24px 60px}.searchbar{margin:-54px
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{display:flex;align-items:flex-start;gap:14px;min-height:105px;padding:19px;background:white;border:1px solid var(--line);border-radius:15px;text-decoration:none;box-shadow:0 4px 16px #10274706;transition:transform .2s,border-color .2s,box-shadow .2s}.card:hover{transform:translateY(-3px);border-color:#d6c184;box-shadow:var(--shadow)}.ico{width:45px;height:45px;flex:0 0 45px;border-radius:13px;background:#eef2f7;color:var(--navy);display:grid;place-items:center;font-size:20px}.card strong{display:block;color:var(--navy);font-size:13px;line-height:1.4;margin:2px 0 6px}.card small{display:block;color:var(--muted);font-size:11px;line-height:1.55}.card .arrow{display:block;color:#b18c34;font-size:14px;margin-top:8px}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:15px}.feature-card{position:relative;overflow:hidden;background:var(--navy);color:white;border-radius:18px;padding:25px;min-height:190px}.feature-card.gold{background:linear-gradient(135deg,#f5edda,#fff);color:var(--navy);border:1px solid #e8dfc9}.feature-card .feature-icon{font-size:25px;margin-bottom:16px}.feature-card h3{font-family:"Playfair Display",serif;font-size:22px;margin:0 0 8px}.feature-card p{font-size:12px;line-height:1.65;margin:0 0 16px;color:#d2deeb;max-width:420px}.feature-card.gold p{color:#66758a}.feature-card a{display:inline-block;text-decoration:none;font-size:11px;font-weight:800;color:var(--gold2)}.feature-card.gold a{color:#8a6c24}.feature-card a:hover{text-decoration:underline}
 .contact{background:white;border:1px solid var(--line);border-radius:17px;padding:22px;display:flex;align-items:center;justify-content:space-between;gap:20px}.contact strong{color:var(--navy)}.contact p{margin:5px 0;font-size:12px;color:var(--muted);line-height:1.65}.contact a{color:#8a6c24;text-decoration:none;font-weight:700}.contact a:hover{text-decoration:underline}.empty{display:none;text-align:center;color:var(--muted);padding:25px;font-size:13px}.footer{background:#0d203a;color:#dce4ee;padding:28px 24px;text-align:center}.footer-inner{max-width:1180px;margin:auto}.footer strong{font-family:"Playfair Display",serif;color:white;font-size:17px}.footer p{font-size:10px;color:#9eacbd;line-height:1.7;margin:8px 0 0}.footer .goldline{width:40px;height:2px;background:var(--gold);margin:0 auto 13px}
+
+/* Advanced MSR-MyCEM engineering identity */
+:root{--navy:#081d38;--navy2:#12375d;--gold:#d9b653;--gold2:#f5df9a;--paper:#f2f5f9;--line:#dce5ef;--shadow:0 16px 36px rgba(8,29,56,.14)}
+body{font-family:"Space Grotesk","DM Sans",sans-serif;background:linear-gradient(180deg,#f6f8fb 0%,#edf2f7 100%)}
+nav{max-width:1240px;padding-top:16px;padding-bottom:16px}.brand{gap:15px;min-width:0;max-width:760px}
+.brand-logo{width:72px;height:72px;flex-basis:72px;border:2px solid #d9b653;box-shadow:0 7px 20px rgba(8,29,56,.18)}
+.brand-name{font-family:"Rajdhani","Space Grotesk",sans-serif;font-size:clamp(16px,1.7vw,22px);font-weight:700;letter-spacing:.15px;line-height:1.12;max-width:610px}
+.brand-sub{font-family:"Space Grotesk",sans-serif;font-size:10px;letter-spacing:2.1px}.navlinks a{font-size:13px}
+.nav-cta{border:1px solid #d9b653;box-shadow:0 5px 0 #07162a,0 9px 18px rgba(8,29,56,.22);transition:transform .18s,box-shadow .18s}
+.nav-cta:hover{transform:translateY(-3px);box-shadow:0 8px 0 #07162a,0 14px 22px rgba(8,29,56,.2)}
+.hero-panel{min-height:360px;border:1px solid #345778;box-shadow:0 22px 48px rgba(8,29,56,.22);background:radial-gradient(circle at 85% 18%,rgba(53,111,158,.5),transparent 30%),linear-gradient(118deg,#071a33 0%,#102f52 57%,#1b4770 100%)}
+.hero-panel:before{width:440px;height:440px;border:1px solid #d9b65335;right:-100px;top:-190px}.hero-panel:after{width:310px;height:310px;border:1px dashed #d9b65355;right:-35px;top:-125px}
+.eyebrow{font-family:"Rajdhani",sans-serif;font-size:14px;letter-spacing:2px;font-weight:700}h1,.section h2,.arrival-feature h3,.feature-card h3{font-family:"Rajdhani","Space Grotesk",sans-serif;font-weight:700;letter-spacing:.2px}
+h1{font-size:clamp(40px,5.5vw,62px);line-height:1.02}.hero p{font-size:15px;line-height:1.75}
+.btn{position:relative;border-radius:11px;padding:14px 19px;font-family:"Space Grotesk",sans-serif;font-size:13px;font-weight:700;letter-spacing:.15px;box-shadow:0 5px 0 rgba(0,0,0,.22),0 9px 18px rgba(0,0,0,.13);transition:transform .18s,box-shadow .18s,filter .18s}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.04);box-shadow:0 8px 0 rgba(0,0,0,.2),0 14px 22px rgba(0,0,0,.16)}.btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.btn-gold{background:linear-gradient(145deg,#f3d987,#c9a33d);color:#102747;border:1px solid #f8e6ac}.btn-outline{background:rgba(255,255,255,.07);border:1px solid #b9c9d9}
+.searchbar{border-radius:16px;padding:10px;box-shadow:0 14px 34px rgba(8,29,56,.16);border:1px solid #dce5ef}#search{font-size:15px}
+.install{font-size:13px!important;padding:13px 17px!important;background:linear-gradient(145deg,#f3d987,#c9a33d);box-shadow:0 4px 0 #98751f,0 8px 14px #10274720}
+.section{margin:44px 0}.kicker{font-family:"Rajdhani",sans-serif;font-size:13px;letter-spacing:2.1px}.section h2{font-size:31px;line-height:1.1}.section-desc{font-size:14px}.view-link{font-size:13px;letter-spacing:.4px}
+.arrival-feature{border:1px solid #dfd3b4;border-radius:20px;padding:28px;box-shadow:0 12px 26px rgba(8,29,56,.08)}.arrival-icon{background:linear-gradient(145deg,#fff5d8,#e8d49a);box-shadow:inset 0 2px 5px #fff,0 5px 12px #10274714}
+.arrival-feature h3{font-size:25px}.arrival-feature p{font-size:14px}
+.card{min-height:125px;padding:22px;border-radius:17px;border:1px solid #dbe4ee;box-shadow:0 7px 18px rgba(8,29,56,.07);transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{transform:translateY(-5px);border-color:#c5a44f;box-shadow:0 17px 30px rgba(8,29,56,.15)}
+.ico{width:51px;height:51px;flex-basis:51px;border-radius:15px;background:linear-gradient(145deg,#edf3fa,#dce6f1);border:1px solid #d2deeb;box-shadow:inset 0 1px 0 #fff,0 4px 9px #10274712;font-size:23px}
+.card strong{font-family:"Space Grotesk",sans-serif;font-size:15px;line-height:1.35;font-weight:700;margin:1px 0 7px}.card small{font-size:12px;line-height:1.6}.card .arrow{font-size:12px;font-weight:700;letter-spacing:.25px}
+.feature-card{border:1px solid #345778;box-shadow:0 13px 28px rgba(8,29,56,.15);border-radius:20px}.feature-card.gold{border-color:#e4d7b7;box-shadow:0 13px 28px rgba(8,29,56,.08)}.feature-card h3{font-size:27px}.feature-card p{font-size:14px}.feature-card a{font-size:13px;letter-spacing:.35px}
+.contact{border-radius:19px;box-shadow:0 8px 22px rgba(8,29,56,.07);padding:25px}.contact strong{font-size:16px}.contact p{font-size:14px}
+.footer{border-top:3px solid var(--gold);background:linear-gradient(120deg,#06162b,#102d4e)}.footer strong{font-family:"Rajdhani",sans-serif;font-size:23px;letter-spacing:.3px}.footer p{font-size:12px}
+@media(max-width:760px){.brand{gap:10px;max-width:calc(100% - 20px)}.brand-logo{width:58px;height:58px;flex-basis:58px}.brand-name{font-size:16px;max-width:250px}.brand-sub{font-size:9px;letter-spacing:1.5px}.navlinks{gap:10px}.hero-panel{min-height:360px}.section h2{font-size:27px}.card{padding:16px;min-height:112px}.card strong{font-size:14px}.card small{font-size:11px}}
+
 @media(max-width:760px){nav{padding:14px 18px}.navlinks a:not(.nav-cta){display:none}.hero{padding:0 14px}.hero-panel{padding:37px 25px;min-height:340px}.hero-mark{right:-35px;bottom:10px;font-size:90px;width:160px;height:160px;opacity:.65}.hero-copy{max-width:100%}.hero p{max-width:390px}.hero-actions{max-width:290px}.btn{padding:12px 13px}main{padding:24px 15px 45px}.searchbar{margin:-48px 5px 26px}.install{font-size:10px;padding:11px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:14px;gap:10px;min-height:100px}.ico{width:38px;height:38px;flex-basis:38px;font-size:17px}.card strong{font-size:12px}.card small{font-size:10px}.arrival-feature{grid-template-columns:1fr;padding:19px}.arrival-actions{padding-left:75px}.duo{grid-template-columns:1fr}.section{margin:30px 0}.section h2{font-size:22px}.contact{align-items:flex-start;flex-direction:column}}
 @media(max-width:420px){.grid{grid-template-columns:1fr}.card{min-height:78px}.arrival-left{align-items:flex-start}.arrival-actions{padding-left:0}.section-head{align-items:flex-start;flex-direction:column}.hero-panel{min-height:360px}}
 </style>
@@ -36,7 +67,7 @@ main{max-width:1180px;margin:auto;padding:30px 24px 60px}.searchbar{margin:-54px
 <div class="topbar"></div>
 <nav>
   <a class="brand" href="#home" aria-label="MSR-MyCEM Digital Library home">
-    <img class="brand-logo" src="./mycem-college-logo.webp" alt="MSR-MyCEM college logo"><div><div class="brand-name">MSR-MyCEM</div><div class="brand-sub">DIGITAL LIBRARY</div></div>
+    <img class="brand-logo" src="./mycem-college-logo.webp" alt="MSR-MyCEM college logo"><div><div class="brand-name">MSR - Mysore College of Engineering and Management</div><div class="brand-sub">MSR-MyCEM · DIGITAL LIBRARY</div></div>
   </a>
   <div class="navlinks">
     <a href="#resources">Resources</a><a href="#research">Research</a><a href="#contact">Contact</a>
@@ -46,7 +77,7 @@ main{max-width:1180px;margin:auto;padding:30px 24px 60px}.searchbar{margin:-54px
 <section class="hero" id="home">
   <div class="hero-panel">
     <div class="hero-copy">
-      <div class="eyebrow">Mysore College of Engineering and Management</div>
+      <div class="eyebrow">MSR - Mysore College of Engineering and Management</div>
       <h1>Explore. Discover.<br>Advance your knowledge.</h1>
       <p>Your digital gateway to academic resources, research support, learning platforms and library services. Discover trusted resources curated for the MSR-MyCEM academic community.</p>
       <div class="hero-actions">
@@ -61,7 +92,7 @@ main{max-width:1180px;margin:auto;padding:30px 24px 60px}.searchbar{margin:-54px
   <div class="searchbar"><span class="search-icon">⌕</span><input id="search" type="search" placeholder="Search databases, services and academic resources..." aria-label="Search resources"><button class="install" id="installBtn">Install App ↓</button></div>
 
   <section class="section" id="arrivals">
-    <div class="section-head"><div><div class="kicker">Recently added to the collection</div><h2>New Arrivals</h2><p class="section-desc">Explore the latest books added to the MYCEM Library collection.</p></div><a class="view-link" href="https://docs.google.com/spreadsheets/d/1wAI7l61cH2SsnE3eaGLIkasNKKfSdiSHtSZk6q15XQM/edit?usp=sharing" target="_blank" rel="noopener">VIEW ALL ARRIVALS ↗</a></div>
+    <div class="section-head"><div><div class="kicker">Recently added to the collection</div><h2>New Arrivals</h2><p class="section-desc">Explore the latest books added to the MSR-MyCEM Library collection.</p></div><a class="view-link" href="https://docs.google.com/spreadsheets/d/1wAI7l61cH2SsnE3eaGLIkasNKKfSdiSHtSZk6q15XQM/edit?usp=sharing" target="_blank" rel="noopener">VIEW ALL ARRIVALS ↗</a></div>
     <div class="arrival-feature">
       <div class="arrival-left"><div class="arrival-icon">▤</div><div><h3>Discover the latest library books</h3><p>Browse the live New Arrivals register for book titles, authors, departments, accession details and arrival dates.</p></div></div>
       <div class="arrival-actions"><a class="btn btn-navy" href="https://docs.google.com/spreadsheets/d/1wAI7l61cH2SsnE3eaGLIkasNKKfSdiSHtSZk6q15XQM/edit?usp=sharing" target="_blank" rel="noopener">Open New Arrivals ↗</a></div>
@@ -115,7 +146,7 @@ main{max-width:1180px;margin:auto;padding:30px 24px 60px}.searchbar{margin:-54px
   </section>
   <p class="empty" id="empty">No matching resources found. Try another search term.</p>
 </main>
-<footer class="footer"><div class="footer-inner"><div class="goldline"></div><strong>MSR-MyCEM Digital Library</strong><p>Mysore College of Engineering and Management<br>Knowledge • Research • Learning</p></div></footer>
+<footer class="footer"><div class="footer-inner"><div class="goldline"></div><strong>MSR-MyCEM Digital Library</strong><p>MSR - Mysore College of Engineering and Management<br>Knowledge • Research • Learning</p></div></footer>
 <script>
 const search=document.getElementById('search');
 const cards=[...document.querySelectorAll('.card')];
