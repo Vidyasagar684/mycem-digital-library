@@ -1,4 +1,4 @@
-const CACHE_NAME = "mycem-library-v3";
+const CACHE_NAME = "mycem-library-v4";
 const APP_FILES = [
   "./",
   "./index.html",

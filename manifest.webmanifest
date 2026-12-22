@@ -1,7 +1,7 @@
 {
-  "name": "MYCEM Digital Library",
-  "short_name": "MYCEM Library",
-  "description": "Academic resources, research support and library services of MYCEM.",
+  "name": "MSR-MyCEM Digital Library",
+  "short_name": "MSR-MyCEM Library",
+  "description": "Academic resources, research support and library services of MSR-MyCEM.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

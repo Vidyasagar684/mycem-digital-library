@@ -1,139 +1,137 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#142b50">
-  <meta name="description" content="MYCEM Digital Library - academic resources, research support and library services.">
-  <title>MYCEM Digital Library</title>
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icon-192.png">
-  <link rel="apple-touch-icon" href="./icon-192.png">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="MYCEM Library">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <style>
-    :root { --navy:#142b50; --navy2:#203d68; --gold:#d7b65d; --ink:#172033; --muted:#64748b; --bg:#f4f6fa; --line:#e4e9f1; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:Arial,Helvetica,sans-serif; background:var(--bg); color:var(--ink); }
-    header { background:linear-gradient(135deg,var(--navy),var(--navy2)); color:white; padding:28px 18px 24px; text-align:center; }
-    .crest { width:54px;height:54px;border:2px solid var(--gold);border-radius:16px;display:grid;place-items:center;margin:0 auto 10px;color:var(--gold);font-weight:800;font-size:22px; }
-    header h1 { margin:0; letter-spacing:1.2px; font-size:25px; }
-    header .sub { color:#f0d991; font-weight:700; letter-spacing:2px; font-size:13px; margin-top:6px; }
-    header p { color:#e4eaf4; font-size:13px; margin:10px 0 0; }
-    main { max-width:980px; margin:0 auto; padding:18px 14px 38px; }
-    .search-wrap { margin:-2px 0 22px; }
-    #search { width:100%; padding:14px 16px; border:1px solid var(--line); border-radius:13px; font-size:15px; outline:none; background:white; box-shadow:0 3px 12px #142b500c; }
-    #search:focus { border-color:var(--gold); box-shadow:0 0 0 3px #d7b65d30; }
-    .section { margin:24px 0; }
-    .section h2 { font-size:17px; color:var(--navy); margin:0 0 12px; display:flex; align-items:center; gap:9px; }
-    .section h2:before { content:""; width:5px; height:19px; background:var(--gold); border-radius:5px; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:11px; }
-    .card { display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--ink); background:white; border:1px solid var(--line); border-radius:14px; padding:15px; min-height:82px; box-shadow:0 3px 12px #142b5008; transition:transform .15s,border-color .15s; }
-    .card:hover { transform:translateY(-2px); border-color:var(--gold); }
-    .ico { width:42px;height:42px; flex:0 0 42px; border-radius:12px; display:grid;place-items:center;background:#edf2f9;color:var(--navy);font-size:20px; }
-    .card strong { display:block; font-size:14px; line-height:1.3; }
-    .card small { display:block; color:var(--muted); font-size:11px; margin-top:4px; line-height:1.35; }
-    .contact { background:white; border:1px solid var(--line); border-radius:16px; padding:18px; }
-    .contact strong { color:var(--navy); }
-    .contact p { margin:7px 0; font-size:14px; line-height:1.5; }
-    .contact a { color:#174d91; }
-    .install { display:none; width:100%; border:0; border-radius:12px; padding:13px; background:var(--gold); color:#18243a; font-weight:700; font-size:14px; margin:8px 0 0; }
-    footer { text-align:center; color:#7b8798; font-size:11px; padding:18px; }
-    .empty { display:none; color:var(--muted); text-align:center; padding:20px; }
-    @media(min-width:700px){ header{padding:34px 18px 30px;} header h1{font-size:30px;} main{padding-top:24px;} }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102747">
+<meta name="description" content="MSR-MyCEM Digital Library — academic resources, new arrivals and research support.">
+<title>MSR-MyCEM | Digital Library</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MSR-MyCEM Library">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#102747;--navy2:#18395f;--gold:#d7b65d;--gold2:#f0d991;--ink:#17263b;--muted:#66758a;--paper:#f5f7fa;--line:#e3e9f0;--white:#fff;--shadow:0 14px 38px rgba(16,39,71,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",Arial,sans-serif}a{color:inherit}
+.topbar{height:6px;background:linear-gradient(90deg,var(--gold),#f4e3a9,var(--gold))}
+nav{max-width:1180px;margin:auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}.brand-logo{width:62px;height:62px;object-fit:contain;border-radius:50%;background:#fff;box-shadow:0 5px 16px #10274718;flex:0 0 62px}.brand-name{font-weight:800;letter-spacing:1.5px;color:var(--navy);font-size:16px}.brand-sub{font-size:10px;color:#8a7135;letter-spacing:2.2px;font-weight:700;margin-top:3px}.navlinks{display:flex;align-items:center;gap:24px}.navlinks a{text-decoration:none;color:#536176;font-size:12px;font-weight:700}.navlinks a:hover{color:#a17d24}.nav-cta{background:var(--navy);color:white!important;padding:11px 16px;border-radius:9px}
+.hero{max-width:1180px;margin:4px auto 0;padding:0 24px}.hero-panel{position:relative;overflow:hidden;min-height:330px;border-radius:24px;background:radial-gradient(circle at 82% 18%,#36577c 0,transparent 29%),linear-gradient(115deg,#102747 0%,#17385e 60%,#24486e 100%);color:white;padding:50px 54px;box-shadow:0 20px 45px #10274720}.hero-panel:before{content:"";position:absolute;width:390px;height:390px;border:1px solid #ffffff18;border-radius:50%;right:-100px;top:-170px}.hero-panel:after{content:"";position:absolute;width:270px;height:270px;border:1px solid #ffffff18;border-radius:50%;right:10px;top:-110px}.hero-copy{position:relative;z-index:1;max-width:650px}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--gold2);font-size:11px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase}.eyebrow:before{content:"";width:25px;height:1px;background:var(--gold)}h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(34px,5vw,54px);line-height:1.08;margin:18px 0 14px;letter-spacing:-.6px}.hero p{max-width:510px;color:#d7e1ed;font-size:14px;line-height:1.8;margin:0 0 25px}.hero-actions{display:flex;gap:11px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;border-radius:10px;padding:13px 17px;font-size:12px;font-weight:700;transition:.2s}.btn-gold{background:var(--gold);color:#1d2b3d}.btn-gold:hover{background:#ebcf7d;transform:translateY(-2px)}.btn-outline{border:1px solid #ffffff55;color:white}.btn-outline:hover{background:#ffffff12}.hero-mark{position:absolute;right:8%;bottom:30px;width:205px;height:205px;border:1px solid #ffffff20;border-radius:50%;display:grid;place-items:center;color:#ffffff18;font-family:"Playfair Display",serif;font-size:120px;font-weight:700}
+main{max-width:1180px;margin:auto;padding:30px 24px 60px}.searchbar{margin:-54px auto 30px;position:relative;z-index:2;max-width:760px;background:white;padding:9px;border-radius:14px;display:flex;align-items:center;gap:10px;box-shadow:0 12px 35px #10274720;border:1px solid #edf0f4}.search-icon{padding-left:12px;color:#8b98a9;font-size:19px}#search{width:100%;border:0;outline:0;padding:12px 5px;font:inherit;font-size:13px;color:var(--ink);background:transparent}#search::placeholder{color:#98a3b2}.install{display:none;border:0;background:var(--gold);border-radius:9px;padding:12px 15px;font:700 11px "DM Sans";white-space:nowrap;cursor:pointer}
+.section{margin:38px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:17px}.kicker{color:#9a792c;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:800;margin-bottom:7px}.section h2{font-family:"Playfair Display",Georgia,serif;color:var(--navy);font-size:25px;margin:0}.section-desc{font-size:12px;color:var(--muted);margin:7px 0 0;line-height:1.6}.view-link{font-size:11px;color:#8b6d22;text-decoration:none;font-weight:800;white-space:nowrap}.view-link:hover{text-decoration:underline}
+.arrival-feature{background:linear-gradient(110deg,#fff,#fbfaf6);border:1px solid #e9e3d4;border-radius:18px;padding:25px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;box-shadow:0 8px 25px #10274708}.arrival-left{display:flex;align-items:center;gap:17px}.arrival-icon{width:58px;height:58px;border-radius:16px;background:#f4edda;color:#977525;display:grid;place-items:center;font-size:26px;flex-shrink:0}.arrival-feature h3{font-family:"Playfair Display",serif;color:var(--navy);font-size:20px;margin:0 0 6px}.arrival-feature p{font-size:12px;color:var(--muted);line-height:1.6;margin:0}.arrival-actions{display:flex;gap:9px;flex-wrap:wrap}.btn-navy{background:var(--navy);color:white}.btn-navy:hover{background:#24466e;transform:translateY(-2px)}.btn-light{background:white;border:1px solid var(--line);color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{display:flex;align-items:flex-start;gap:14px;min-height:105px;padding:19px;background:white;border:1px solid var(--line);border-radius:15px;text-decoration:none;box-shadow:0 4px 16px #10274706;transition:transform .2s,border-color .2s,box-shadow .2s}.card:hover{transform:translateY(-3px);border-color:#d6c184;box-shadow:var(--shadow)}.ico{width:45px;height:45px;flex:0 0 45px;border-radius:13px;background:#eef2f7;color:var(--navy);display:grid;place-items:center;font-size:20px}.card strong{display:block;color:var(--navy);font-size:13px;line-height:1.4;margin:2px 0 6px}.card small{display:block;color:var(--muted);font-size:11px;line-height:1.55}.card .arrow{display:block;color:#b18c34;font-size:14px;margin-top:8px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:15px}.feature-card{position:relative;overflow:hidden;background:var(--navy);color:white;border-radius:18px;padding:25px;min-height:190px}.feature-card.gold{background:linear-gradient(135deg,#f5edda,#fff);color:var(--navy);border:1px solid #e8dfc9}.feature-card .feature-icon{font-size:25px;margin-bottom:16px}.feature-card h3{font-family:"Playfair Display",serif;font-size:22px;margin:0 0 8px}.feature-card p{font-size:12px;line-height:1.65;margin:0 0 16px;color:#d2deeb;max-width:420px}.feature-card.gold p{color:#66758a}.feature-card a{display:inline-block;text-decoration:none;font-size:11px;font-weight:800;color:var(--gold2)}.feature-card.gold a{color:#8a6c24}.feature-card a:hover{text-decoration:underline}
+.contact{background:white;border:1px solid var(--line);border-radius:17px;padding:22px;display:flex;align-items:center;justify-content:space-between;gap:20px}.contact strong{color:var(--navy)}.contact p{margin:5px 0;font-size:12px;color:var(--muted);line-height:1.65}.contact a{color:#8a6c24;text-decoration:none;font-weight:700}.contact a:hover{text-decoration:underline}.empty{display:none;text-align:center;color:var(--muted);padding:25px;font-size:13px}.footer{background:#0d203a;color:#dce4ee;padding:28px 24px;text-align:center}.footer-inner{max-width:1180px;margin:auto}.footer strong{font-family:"Playfair Display",serif;color:white;font-size:17px}.footer p{font-size:10px;color:#9eacbd;line-height:1.7;margin:8px 0 0}.footer .goldline{width:40px;height:2px;background:var(--gold);margin:0 auto 13px}
+@media(max-width:760px){nav{padding:14px 18px}.navlinks a:not(.nav-cta){display:none}.hero{padding:0 14px}.hero-panel{padding:37px 25px;min-height:340px}.hero-mark{right:-35px;bottom:10px;font-size:90px;width:160px;height:160px;opacity:.65}.hero-copy{max-width:100%}.hero p{max-width:390px}.hero-actions{max-width:290px}.btn{padding:12px 13px}main{padding:24px 15px 45px}.searchbar{margin:-48px 5px 26px}.install{font-size:10px;padding:11px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:14px;gap:10px;min-height:100px}.ico{width:38px;height:38px;flex-basis:38px;font-size:17px}.card strong{font-size:12px}.card small{font-size:10px}.arrival-feature{grid-template-columns:1fr;padding:19px}.arrival-actions{padding-left:75px}.duo{grid-template-columns:1fr}.section{margin:30px 0}.section h2{font-size:22px}.contact{align-items:flex-start;flex-direction:column}}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.card{min-height:78px}.arrival-left{align-items:flex-start}.arrival-actions{padding-left:0}.section-head{align-items:flex-start;flex-direction:column}.hero-panel{min-height:360px}}
+</style>
 </head>
 <body>
-  <header>
-    <div class="crest">M</div>
-    <h1>MYCEM</h1>
-    <div class="sub">DIGITAL LIBRARY</div>
-    <p>Knowledge • Research • Learning</p>
-  </header>
-  <main>
-    <div class="search-wrap">
-      <input id="search" type="search" placeholder="Search resources and library services..." aria-label="Search resources">
-      <button class="install" id="installBtn">Install MYCEM Digital Library</button>
+<div class="topbar"></div>
+<nav>
+  <a class="brand" href="#home" aria-label="MSR-MyCEM Digital Library home">
+    <img class="brand-logo" src="./mycem-college-logo.webp" alt="MSR-MyCEM college logo"><div><div class="brand-name">MSR-MyCEM</div><div class="brand-sub">DIGITAL LIBRARY</div></div>
+  </a>
+  <div class="navlinks">
+    <a href="#resources">Resources</a><a href="#research">Research</a><a href="#contact">Contact</a>
+    <a class="nav-cta" href="https://forms.gle/12xXN7p4H1TmcKK18" target="_blank" rel="noopener">Suggest a Book ↗</a>
+  </div>
+</nav>
+<section class="hero" id="home">
+  <div class="hero-panel">
+    <div class="hero-copy">
+      <div class="eyebrow">Mysore College of Engineering and Management</div>
+      <h1>Explore. Discover.<br>Advance your knowledge.</h1>
+      <p>Your digital gateway to academic resources, research support, learning platforms and library services. Discover trusted resources curated for the MSR-MyCEM academic community.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#resources">Explore Resources <span>→</span></a>
+        <a class="btn btn-outline" href="https://docs.google.com/spreadsheets/d/1wAI7l61cH2SsnE3eaGLIkasNKKfSdiSHtSZk6q15XQM/edit?usp=sharing" target="_blank" rel="noopener">Browse New Arrivals ↗</a>
+      </div>
     </div>
+    <div class="hero-mark" aria-hidden="true">M</div>
+  </div>
+</section>
+<main>
+  <div class="searchbar"><span class="search-icon">⌕</span><input id="search" type="search" placeholder="Search databases, services and academic resources..." aria-label="Search resources"><button class="install" id="installBtn">Install App ↓</button></div>
 
-    <section class="section">
-      <h2>VTU Academic Resources</h2>
-      <div class="grid">
-        <a class="card" href="https://drive.google.com/drive/folders/12HtKFy_1EmrbPveJWIYhRc18LzCkMN3F?usp=sharing" target="_blank" rel="noopener"><span class="ico">📄</span><span><strong>Previous Year Question Papers</strong><small>Access question papers through Google Drive</small></span></a>
-        <a class="card" href="https://access.vtuconsortium.com/mycem" target="_blank" rel="noopener"><span class="ico">📚</span><span><strong>VTU Consortium</strong><small>Institutional e-resources access</small></span></a>
-        <a class="card" href="https://vtu.ac.in/" target="_blank" rel="noopener"><span class="ico">🎓</span><span><strong>VTU Official Website</strong><small>University notices and academic information</small></span></a>
-      </div>
-    </section>
+  <section class="section" id="arrivals">
+    <div class="section-head"><div><div class="kicker">Recently added to the collection</div><h2>New Arrivals</h2><p class="section-desc">Explore the latest books added to the MYCEM Library collection.</p></div><a class="view-link" href="https://docs.google.com/spreadsheets/d/1wAI7l61cH2SsnE3eaGLIkasNKKfSdiSHtSZk6q15XQM/edit?usp=sharing" target="_blank" rel="noopener">VIEW ALL ARRIVALS ↗</a></div>
+    <div class="arrival-feature">
+      <div class="arrival-left"><div class="arrival-icon">▤</div><div><h3>Discover the latest library books</h3><p>Browse the live New Arrivals register for book titles, authors, departments, accession details and arrival dates.</p></div></div>
+      <div class="arrival-actions"><a class="btn btn-navy" href="https://docs.google.com/spreadsheets/d/1wAI7l61cH2SsnE3eaGLIkasNKKfSdiSHtSZk6q15XQM/edit?usp=sharing" target="_blank" rel="noopener">Open New Arrivals ↗</a></div>
+    </div>
+  </section>
 
-    <section class="section">
-      <h2>Research Support Services</h2>
-      <div class="grid">
-        <a class="card" href="https://forms.gle/pUy2u5LU8HizvguZ9" target="_blank" rel="noopener"><span class="ico">✓</span><span><strong>Drillbit Plagiarism Check Request</strong><small>Submit a plagiarism-check request</small></span></a>
-        <a class="card" href="https://forms.gle/ALzBMwrcMiNnoyGd6" target="_blank" rel="noopener"><span class="ico">🔎</span><span><strong>Research Paper Request</strong><small>Request an article or research paper</small></span></a>
-      </div>
-    </section>
+  <section class="section" id="resources">
+    <div class="section-head"><div><div class="kicker">Academic learning</div><h2>VTU Academic Resources</h2><p class="section-desc">Quick access to university resources and academic material.</p></div></div>
+    <div class="grid">
+      <a class="card" href="https://drive.google.com/drive/folders/12HtKFy_1EmrbPveJWIYhRc18LzCkMN3F?usp=sharing" target="_blank" rel="noopener"><span class="ico">▤</span><span><strong>Previous Year Question Papers</strong><small>Access question papers through Google Drive</small><span class="arrow">Explore ↗</span></span></a>
+      <a class="card" href="https://access.vtuconsortium.com/mycem" target="_blank" rel="noopener"><span class="ico">▣</span><span><strong>VTU Consortium</strong><small>Institutional e-resources access</small><span class="arrow">Explore ↗</span></span></a>
+      <a class="card" href="https://vtu.ac.in/" target="_blank" rel="noopener"><span class="ico">⌂</span><span><strong>VTU Official Website</strong><small>University notices and academic information</small><span class="arrow">Explore ↗</span></span></a>
+    </div>
+  </section>
 
-    <section class="section">
-      <h2>Open Access & Learning Databases</h2>
-      <div class="grid">
-        <a class="card" href="https://ndl.iitkgp.ac.in/" target="_blank" rel="noopener"><span class="ico">🇮🇳</span><span><strong>National Digital Library of India</strong><small>Books, articles, videos and learning materials</small></span></a>
-        <a class="card" href="https://nptel.ac.in/" target="_blank" rel="noopener"><span class="ico">▶</span><span><strong>NPTEL</strong><small>Online courses and video lectures</small></span></a>
-        <a class="card" href="https://swayam.gov.in/" target="_blank" rel="noopener"><span class="ico">🌐</span><span><strong>SWAYAM</strong><small>Online courses and certifications</small></span></a>
-        <a class="card" href="https://scholar.google.com/" target="_blank" rel="noopener"><span class="ico">G</span><span><strong>Google Scholar</strong><small>Search scholarly literature</small></span></a>
-        <a class="card" href="https://doaj.org/" target="_blank" rel="noopener"><span class="ico">📖</span><span><strong>DOAJ</strong><small>Directory of Open Access Journals</small></span></a>
-        <a class="card" href="https://shodhganga.inflibnet.ac.in/" target="_blank" rel="noopener"><span class="ico">🎓</span><span><strong>Shodhganga</strong><small>Indian theses and dissertations</small></span></a>
-        <a class="card" href="https://oatd.org/" target="_blank" rel="noopener"><span class="ico">📑</span><span><strong>Open Access Theses</strong><small>Research theses from around the world</small></span></a>
-      </div>
-    </section>
+  <section class="section" id="research">
+    <div class="section-head"><div><div class="kicker">Research and scholarly communication</div><h2>Research Support Services</h2><p class="section-desc">Tools and request services to support academic research.</p></div></div>
+    <div class="grid">
+      <a class="card" href="https://forms.gle/pUy2u5LU8HizvguZ9" target="_blank" rel="noopener"><span class="ico">✓</span><span><strong>Drillbit Plagiarism Check Request</strong><small>Submit a plagiarism-check request</small><span class="arrow">Submit request ↗</span></span></a>
+      <a class="card" href="https://forms.gle/ALzBMwrcMiNnoyGd6" target="_blank" rel="noopener"><span class="ico">⌕</span><span><strong>Research Paper Request</strong><small>Request an article or research paper</small><span class="arrow">Submit request ↗</span></span></a>
+    </div>
+  </section>
 
-    <section class="section">
-      <h2>Ask the Librarian</h2>
-      <div class="contact">
-        <p><strong>Vidyasagar R J</strong><br>Librarian, MYCEM</p>
-        <p>Email: <a href="mailto:Librarian@mycem.edu.in">Librarian@mycem.edu.in</a></p>
-        <p><a href="mailto:Librarian@mycem.edu.in?subject=MYCEM%20Library%20Enquiry">Send an enquiry to the Librarian →</a></p>
-      </div>
-    </section>
-    <p class="empty" id="empty">No matching resources found.</p>
-  </main>
-  <footer>MYCEM Digital Library • Mysore College of Engineering and Management</footer>
-  <script>
-    const search = document.getElementById('search');
-    const cards = [...document.querySelectorAll('.card')];
-    const empty = document.getElementById('empty');
-    search.addEventListener('input', () => {
-      const q = search.value.trim().toLowerCase();
-      let visible = 0;
-      cards.forEach(card => {
-        const show = card.innerText.toLowerCase().includes(q);
-        card.style.display = show ? 'flex' : 'none';
-        if (show) visible++;
-      });
-      empty.style.display = visible ? 'none' : 'block';
-      document.querySelectorAll('.section').forEach(section => {
-        const hasVisible = [...section.querySelectorAll('.card')].some(c => c.style.display !== 'none');
-        section.style.display = hasVisible ? 'block' : 'none';
-      });
-    });
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">Read, learn and research</div><h2>Open Access & Learning Databases</h2><p class="section-desc">Explore freely available scholarly content and online learning resources.</p></div></div>
+    <div class="grid">
+      <a class="card" href="https://ndl.iitkgp.ac.in/" target="_blank" rel="noopener"><span class="ico">🇮🇳</span><span><strong>National Digital Library of India</strong><small>Books, articles, videos and learning materials</small><span class="arrow">Visit resource ↗</span></span></a>
+      <a class="card" href="https://nptel.ac.in/" target="_blank" rel="noopener"><span class="ico">▶</span><span><strong>NPTEL</strong><small>Online courses and video lectures</small><span class="arrow">Visit resource ↗</span></span></a>
+      <a class="card" href="https://swayam.gov.in/" target="_blank" rel="noopener"><span class="ico">◎</span><span><strong>SWAYAM</strong><small>Online courses and certifications</small><span class="arrow">Visit resource ↗</span></span></a>
+      <a class="card" href="https://scholar.google.com/" target="_blank" rel="noopener"><span class="ico">G</span><span><strong>Google Scholar</strong><small>Search scholarly literature</small><span class="arrow">Visit resource ↗</span></span></a>
+      <a class="card" href="https://doaj.org/" target="_blank" rel="noopener"><span class="ico">◫</span><span><strong>DOAJ</strong><small>Directory of Open Access Journals</small><span class="arrow">Visit resource ↗</span></span></a>
+      <a class="card" href="https://shodhganga.inflibnet.ac.in/" target="_blank" rel="noopener"><span class="ico">▥</span><span><strong>Shodhganga</strong><small>Indian theses and dissertations</small><span class="arrow">Visit resource ↗</span></span></a>
+      <a class="card" href="https://oatd.org/" target="_blank" rel="noopener"><span class="ico">▧</span><span><strong>Open Access Theses</strong><small>Research theses from around the world</small><span class="arrow">Visit resource ↗</span></span></a>
+    </div>
+  </section>
 
-    let installPrompt;
-    const installBtn = document.getElementById('installBtn');
-    window.addEventListener('beforeinstallprompt', (event) => {
-      event.preventDefault();
-      installPrompt = event;
-      installBtn.style.display = 'block';
-    });
-    installBtn.addEventListener('click', async () => {
-      if (!installPrompt) return;
-      installPrompt.prompt();
-      await installPrompt.userChoice;
-      installPrompt = null;
-      installBtn.style.display = 'none';
-    });
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(console.error));
-    }
-  </script>
-</body>
-</html>
+  <section class="section" id="suggest">
+    <div class="section-head"><div><div class="kicker">Participate in collection development</div><h2>Make the Library Better</h2><p class="section-desc">Help us build a relevant and useful library collection.</p></div></div>
+    <div class="duo">
+      <div class="feature-card"><div class="feature-icon">✦</div><h3>Recommend a Book</h3><p>Students and faculty can suggest books for purchase. Recommendations are reviewed by the Librarian subject to institutional requirements and budget.</p><a href="https://forms.gle/12xXN7p4H1TmcKK18" target="_blank" rel="noopener">OPEN BOOK RECOMMENDATION FORM ↗</a></div>
+      <div class="feature-card gold"><div class="feature-icon">⌂</div><h3>Library Support</h3><p>Need help finding academic material or accessing library resources? Contact the Librarian for assistance.</p><a href="#contact">CONTACT THE LIBRARIAN →</a></div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="section-head"><div><div class="kicker">We are here to help</div><h2>Ask the Librarian</h2></div></div>
+    <div class="contact">
+      <div><strong>Vidyasagar R J</strong><p>Librarian, MSR-MyCEM</p><p>Email: <a href="mailto:Librarian@mycem.edu.in">Librarian@mycem.edu.in</a></p></div>
+      <a class="btn btn-light" href="mailto:Librarian@mycem.edu.in?subject=MSR-MyCEM%20Library%20Enquiry">Send an enquiry ↗</a>
+    </div>
+  </section>
+  <p class="empty" id="empty">No matching resources found. Try another search term.</p>
+</main>
+<footer class="footer"><div class="footer-inner"><div class="goldline"></div><strong>MSR-MyCEM Digital Library</strong><p>Mysore College of Engineering and Management<br>Knowledge • Research • Learning</p></div></footer>
+<script>
+const search=document.getElementById('search');
+const cards=[...document.querySelectorAll('.card')];
+const empty=document.getElementById('empty');
+search.addEventListener('input',()=>{
+ const q=search.value.trim().toLowerCase();let visible=0;
+ cards.forEach(card=>{const show=card.innerText.toLowerCase().includes(q);card.style.display=show?'flex':'none';if(show)visible++;});
+ empty.style.display=visible?'none':'block';
+ document.querySelectorAll('main .section').forEach(section=>{
+  const sectionCards=[...section.querySelectorAll('.card')];
+  if(sectionCards.length)section.style.display=sectionCards.some(c=>c.style.display!=='none')?'block':'none';
+ });
+});
+let installPrompt;const installBtn=document.getElementById('installBtn');
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;installBtn.style.display='block';});
+installBtn.addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installBtn.style.display='none';});
+if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.error));}
+</script>
+</body></html>
