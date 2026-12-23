@@ -1,0 +1,7 @@
+MSR-MyCEM Digital Library — v9 Visual Redesign
+
+- Reworked the public portal visual system with a stronger navy, gold and white academic identity.
+- Rebuilt the visual treatment of the header, hero banner, navigation, search bar, section headings, resource cards, statistics cards, department panel, notices, clipping archive, book cards, contact panel and footer.
+- Improved responsive spacing and layout for mobile screens.
+- Preserved existing page sections, IDs, application logic, Firebase integration and administrator functionality.
+- Service worker cache bumped to mycem-library-v12 to encourage clients to load the new design.
