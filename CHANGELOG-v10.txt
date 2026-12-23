@@ -1,0 +1,6 @@
+MSR-MyCEM Digital Library v10 – Previous Design Restored
+
+- Restores the previous website appearance by removing the v9 visual redesign overrides.
+- Retains the existing application features and fixes from v9, including the New Arrivals Cover page header support and Drive image fallback.
+- Retains the v12 service-worker cache version so browsers can receive this update.
+- No Firebase configuration or application logic has been intentionally changed.

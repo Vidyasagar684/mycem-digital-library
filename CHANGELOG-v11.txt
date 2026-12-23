@@ -1,0 +1,8 @@
+MSR-MyCEM Digital Library – v11 targeted adjustments
+
+- Restored the earlier simple college logo background/treatment (white circular background, no gold outline).
+- Kept the current attractive Library Statistics card colours and button styling.
+- New Arrivals now displays three book covers per row on mobile, with compact cover and text sizing.
+- Desktop New Arrivals layout remains unchanged.
+- Service worker cache updated to mycem-library-v13.
+- Existing Firebase, Google Sheets, notices, statistics and image loading features retained.
