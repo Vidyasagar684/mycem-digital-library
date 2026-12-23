@@ -13,7 +13,7 @@ window.MYCEM_CONFIG = {
     measurementId: "G-JW3Z1JLCM3"
   },
   analyticsMeasurementId: "G-JW3Z1JLCM3",
-  googleSheet: { newArrivalsCsv: "", id: "1wAI7l61cH2SsnE3eaGLIkasNKKfSdiSHtSZk6q15XQM", gid: "0", newspaperClippingsCsv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRVC1CYyAwbHILZh5DzkWmzXG7SYJkUbCrAipDr8fReLTXufHJsvbA6AF-qD-7z8qKCstkplM_epnmY/pub?gid=0&single=true&output=csv" },
+  googleSheet: { newArrivalsCsv: "https://docs.google.com/spreadsheets/d/1wAI7l61cH2SsnE3eaGLIkasNKKfSdiSHtSZk6q15XQM/gviz/tq?tqx=out:csv&gid=0", id: "1wAI7l61cH2SsnE3eaGLIkasNKKfSdiSHtSZk6q15XQM", gid: "0", newspaperClippingsCsv: "https://docs.google.com/spreadsheets/d/13qgoF9AIcB3Oa6JDYwehscGT_G0yg04cy0goHQ0jyzg/gviz/tq?tqx=out:csv&gid=0" },
   administrators: ["Librarian@mycem.edu.in", "mycemlibrary80@gmail.com"],
   library: {
     timings: "Monday to Saturday, 9:00 AM – 5:00 PM",

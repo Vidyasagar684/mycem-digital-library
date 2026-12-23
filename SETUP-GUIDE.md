@@ -99,3 +99,7 @@ The service worker cache is now `mycem-library-v9`. App files are fetched from t
 3. Test an already-installed app by closing and reopening it.
 4. Visit from a phone on mobile data and check GA4 Realtime. Disable ad-blocking during the test.
 5. Analytics are aggregate usage reports, not individual student tracking.
+
+
+## v6 image-feed fixes
+The v6 build reads New Arrivals and Newspaper Clippings directly from the two supplied Google Sheets using CSV export endpoints. The `Cover Page Link` column is supported. Newspaper PDF entries now show an embedded Google Drive PDF preview; image entries show image thumbnails. Make sure each individual Drive file is shared as Anyone with the link – Viewer.
