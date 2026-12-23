@@ -34,6 +34,9 @@ The Firebase browser configuration in `config.js` is a public web-app configurat
 ### Firebase Storage limitation
 Firebase Storage uploads may require upgrading the project to the Blaze billing plan. Do not upgrade unless the institution has approved billing. The clipping dashboard also accepts a public HTTPS file URL, so for now upload PDFs/images manually to the library Google Drive, set sharing to **Anyone with the link – Viewer**, and paste that link into the clipping form if using the Firebase clipping form. The main public Newspaper Clippings archive reads from Google Sheets + Drive and does not require Firebase Storage uploads.
 
+## New Arrivals — Google Sheets workflow
+The portal displays up to 12 latest books from the configured New Arrivals spreadsheet. The first row must contain `Title` or `Book Title`. Optional supported columns include `Author`, `Department` / `Branch`, `Accession No.`, `Date` / `Arrival Date`, and `Cover Page Link` / `Cover Image` / `Image URL`. Google Drive cover images must be shared as **Anyone with the link – Viewer**. The portal uses the spreadsheet's public GViz CSV endpoint; if that endpoint is blocked by the sheet's sharing settings, publish the sheet to the web and set `googleSheet.newArrivalsCsv` in `config.js` to its CSV URL.
+
 ## Newspaper Clippings — Google Sheets workflow
 The live CSV feed is already configured in `config.js`:
 `googleSheet.newspaperClippingsCsv`
@@ -53,7 +56,7 @@ Workflow:
 2. Set the file to **Anyone with the link – Viewer**.
 3. Add the metadata and Drive share link as a new row in the Newspaper Clippings Google Sheet.
 4. Keep the sheet published as CSV and automatic republishing enabled.
-5. The portal fetches the CSV when a visitor opens the page. If a new row does not appear immediately, refresh the page; the browser/service-worker cache may also need a hard refresh.
+5. The portal fetches the CSV when a visitor opens the page. Image rows use Google Drive thumbnail URLs for previews; PDF rows remain clickable document links. Set the File Type column to Image for image files and PDF for PDFs.
 
 Do not add confidential documents to this public sheet or its linked Drive folder.
 
@@ -68,7 +71,7 @@ Do not add confidential documents to this public sheet or its linked Drive folde
 The dashboard is a frontend interface; Firestore rules enforce administrator write access. Do not share administrator passwords.
 
 ## Google Analytics
-The GA4 Measurement ID `G-JW3Z1JLCM3` is configured in `config.js`. Confirm the GA4 property is active and verify incoming traffic in the Analytics Realtime report after deployment. Analytics reports aggregate website activity; they are not an individual student tracking system.
+The GA4 Measurement ID `G-JW3Z1JLCM3` is configured in `config.js`. The portal sends standard page views plus `library_section_view` and `library_navigation` events. Verify incoming traffic in Analytics → Reports → Realtime and page activity in Reports → Engagement → Pages and screens. Ad blockers, browser privacy settings or an incorrect GA4 property can prevent some visits from appearing. Analytics reports aggregate website activity; they are not an individual student tracking system.
 
 ## GitHub Pages deployment
 1. Back up the current GitHub repository.
@@ -85,3 +88,14 @@ The GA4 Measurement ID `G-JW3Z1JLCM3` is configured in `config.js`. Confirm the 
 - Department-wise collection numbers must be entered from verified library records.
 - Firebase Storage direct uploads are subject to the project's current billing-plan requirements.
 - This package has been checked for archive integrity and JavaScript syntax, but the live Firebase login, live CSV fetch and GitHub Pages deployment must still be tested in the institution's browser/environment.
+
+
+## PWA update behavior (v5)
+The service worker cache is now `mycem-library-v9`. App files are fetched from the network first, with cached copies used offline. The app checks for updates on load and offers an update action when a new service worker is waiting. After first deploying this package, ask existing installed-app users to close and reopen the app once; uninstalling/reinstalling should not normally be necessary.
+
+## Deployment validation
+1. Upload the contents of this folder to the GitHub Pages publishing root.
+2. Test New Arrivals and newspaper previews in a private browser.
+3. Test an already-installed app by closing and reopening it.
+4. Visit from a phone on mobile data and check GA4 Realtime. Disable ad-blocking during the test.
+5. Analytics are aggregate usage reports, not individual student tracking.

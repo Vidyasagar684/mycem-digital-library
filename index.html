@@ -61,6 +61,7 @@ h1{font-size:clamp(40px,5.5vw,62px);line-height:1.02}.hero p{font-size:15px;line
 
 @media(max-width:760px){nav{padding:14px 18px}.navlinks a:not(.nav-cta){display:none}.hero{padding:0 14px}.hero-panel{padding:37px 25px;min-height:340px}.hero-mark{right:-35px;bottom:10px;font-size:90px;width:160px;height:160px;opacity:.65}.hero-copy{max-width:100%}.hero p{max-width:390px}.hero-actions{max-width:290px}.btn{padding:12px 13px}main{padding:24px 15px 45px}.searchbar{margin:-48px 5px 26px}.install{font-size:10px;padding:11px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:14px;gap:10px;min-height:100px}.ico{width:38px;height:38px;flex-basis:38px;font-size:17px}.card strong{font-size:12px}.card small{font-size:10px}.arrival-feature{grid-template-columns:1fr;padding:19px}.arrival-actions{padding-left:75px}.duo{grid-template-columns:1fr}.section{margin:30px 0}.section h2{font-size:22px}.contact{align-items:flex-start;flex-direction:column}}
 @media(max-width:420px){.grid{grid-template-columns:1fr}.card{min-height:78px}.arrival-left{align-items:flex-start}.arrival-actions{padding-left:0}.section-head{align-items:flex-start;flex-direction:column}.hero-panel{min-height:360px}}
+.new-arrivals-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:16px;margin-top:14px}.book-card{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 5px 18px #1027470a;display:flex;flex-direction:column;min-width:0}.book-cover{height:190px;background:#f3f5f8;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#8a96a5;font-size:42px}.book-cover img{width:100%;height:100%;object-fit:contain}.book-info{padding:13px;display:flex;flex-direction:column;gap:6px}.book-info h3{font-size:15px;line-height:1.35;margin:0;color:var(--ink)}.book-info p{font-size:12px;line-height:1.45;margin:0;color:var(--muted)}.update-banner{position:fixed;z-index:9999;left:50%;bottom:18px;transform:translateX(-50%);background:#102747;color:#fff;padding:12px 16px;border-radius:12px;box-shadow:0 8px 28px #0003;display:none;align-items:center;gap:12px;max-width:calc(100% - 24px);font-size:13px}.update-banner button{border:0;border-radius:8px;background:#e8c879;color:#102747;font-weight:700;padding:8px 11px;cursor:pointer}
 </style>
 
 <style>
@@ -115,6 +116,8 @@ h1{font-size:clamp(40px,5.5vw,62px);line-height:1.02}.hero p{font-size:15px;line
       <div class="arrival-left"><div class="arrival-icon">▤</div><div><h3>Discover the latest library books</h3><p>Browse the live New Arrivals register for book titles, authors, departments, accession details and arrival dates.</p></div></div>
       <div class="arrival-actions"><a class="btn btn-navy" href="https://docs.google.com/spreadsheets/d/1wAI7l61cH2SsnE3eaGLIkasNKKfSdiSHtSZk6q15XQM/edit?usp=sharing" target="_blank" rel="noopener">Open New Arrivals ↗</a></div>
     </div>
+    <p class="form-help" id="arrivalsFeedStatus" aria-live="polite">Loading recently added books…</p>
+    <div class="new-arrivals-grid" id="newArrivalsGrid"><div class="empty-panel"><span>▤</span><b>Loading new arrivals</b><p>Recently added books will appear here.</p></div></div>
   </section>
 
   <section class="section" id="resources">
@@ -210,7 +213,7 @@ search.addEventListener('input',()=>{
 let installPrompt;const installBtn=document.getElementById('installBtn');
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;installBtn.style.display='block';});
 installBtn.addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installBtn.style.display='none';});
-if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.error));}
+
 </script>
 
 <div class="admin-overlay" id="adminOverlay" aria-hidden="true">
@@ -239,6 +242,7 @@ if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.ser
 <label>Newspaper / source<input id="cSource" maxlength="100" placeholder="Newspaper name"></label><label>Upload clipping (PDF or image)<input id="cFile" type="file" accept="application/pdf,image/jpeg,image/png,image/webp"></label><label>Or provide a public file URL<input id="cUrl" type="url" placeholder="https://…"></label><button class="admin-primary" id="publishClipping" type="button">Upload and publish clipping</button><p class="admin-message" id="clippingMessage" role="status"></p></div>
 <p class="admin-footnote">Content is stored in your configured Firebase project. Restrict access to the two authorised library accounts.</p></div>
 </section></div>
+<div class="update-banner" id="updateBanner" role="status"><span>A new library app version is available.</span><button id="updateNow" type="button">Update now</button></div>
 <script src="./config.js"></script><script type="module" src="./app.js"></script>
 
 </body></html>

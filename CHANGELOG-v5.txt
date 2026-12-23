@@ -1,0 +1,10 @@
+MSR-MyCEM Digital Library — v5 fixes
+
+- Added in-page New Arrivals grid connected to the configured Google Sheet.
+- Added Google Drive thumbnail conversion for book covers and newspaper image clippings.
+- Improved clipping image type handling.
+- Updated PWA service worker to v9 with network-first app-file refresh and update checks.
+- Added an update banner and activation/reload behavior.
+- Added GA4 section-view and navigation events alongside standard page views.
+- Added client-side administrator email allowlist check; Firebase Security Rules remain the security boundary.
+- No student-level tracking has been added.
