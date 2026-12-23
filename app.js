@@ -25,13 +25,11 @@ async function loadContent(){
   if(!window.MYCEM_SHEET_CLIPS_LOADED){const cs=await getDocs(query(collection(db,"clippings"),orderBy("clipDate","desc"),limit(60)));if(cs.size)renderClips(cs.docs.map(s=>({id:s.id,...s.data()})));}
  }catch(e){console.warn("Could not load public content",e);}
 }
-const driveFileId=url=>{const v=String(url||"").trim();try{const u=new URL(v);return u.pathname.match(/\/(?:file|document)\/d\/([\w-]+)/)?.[1]||u.searchParams.get("id")||null;}catch{return v.match(/\/(?:file|document)\/d\/([\w-]+)/)?.[1]||v.match(/[?&]id=([\w-]+)/)?.[1]||null;}};
-const driveImageUrl=url=>{const id=driveFileId(url);return id?`https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w1200`:String(url||"").trim();};
-const drivePreviewUrl=url=>{const id=driveFileId(url);return id?`https://drive.google.com/file/d/${encodeURIComponent(id)}/preview`:String(url||"").trim();};
+const driveImageUrl=url=>{const v=String(url||"");const id=v.match(/\/file\/d\/([\w-]+)/)?.[1]||v.match(/[?&]id=([\w-]+)/)?.[1];return id?`https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w1000`:v;};
 let clips=[];
 function renderClips(items){clips=items;const q=($("clipSearch")?.value||"").toLowerCase(),cat=$("clipCategory")?.value||"",filtered=items.filter(d=>(!cat||d.category===cat)&&`${d.title||""} ${d.source||""} ${d.category||""}`.toLowerCase().includes(q)),host=$("clippingGrid");
  if(!filtered.length){host.innerHTML='<div class="empty-panel"><span>▤</span><b>No matching clippings</b><p>Published clippings will appear here.</p></div>';return;}
- host.innerHTML=filtered.map(d=>{const type=String(d.fileType||"").toLowerCase(),url=String(d.fileUrl||"");const img=type.startsWith("image")||/\.(png|jpe?g|webp)(\?|$)/i.test(url);const pdf=type.includes("pdf")||/\.pdf(\?|$)/i.test(url);const preview=img?`<img src="${esc(driveImageUrl(url))}" alt="${esc(d.title)}" loading="lazy" onerror="this.parentElement.textContent='Image preview unavailable'">`:pdf?`<iframe src="${esc(drivePreviewUrl(url))}" title="${esc(d.title)}" loading="lazy" allow="autoplay"></iframe>`:"▤";return `<article class="clip-card"><div class="clip-preview">${preview}</div><div class="clip-info"><h3>${esc(d.title)}</h3><p>${esc(d.source||"Newspaper")} · ${dateText(d.clipDate)} · ${esc(d.category||"General")}</p><a href="${esc(url||"#")}" target="_blank" rel="noopener">OPEN CLIPPING ↗</a></div></article>`;}).join("");
+ host.innerHTML=filtered.map(d=>{const img=String(d.fileType||"").toLowerCase().startsWith("image")||/\.(png|jpe?g|webp)(\?|$)/i.test(d.fileUrl||"");return `<article class="clip-card"><div class="clip-preview">${img?`<img src="${esc(driveImageUrl(d.fileUrl))}" alt="${esc(d.title)}" loading="lazy">`:"▤"}</div><div class="clip-info"><h3>${esc(d.title)}</h3><p>${esc(d.source||"Newspaper")} · ${dateText(d.clipDate)} · ${esc(d.category||"General")}</p><a href="${esc(d.fileUrl||"#")}" target="_blank" rel="noopener">OPEN CLIPPING ↗</a></div></article>`;}).join("");
 }
 
 function parseCsv(text){
