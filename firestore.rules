@@ -1,0 +1,13 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isLibraryAdmin() {
+      return request.auth != null && request.auth.token.email in [
+        "Librarian@mycem.edu.in", "mycemlibrary80@gmail.com"
+      ];
+    }
+    match /publicContent/{document} { allow read: if true; allow write: if isLibraryAdmin(); }
+    match /notices/{notice} { allow read: if true; allow create, update, delete: if isLibraryAdmin(); }
+    match /clippings/{clipping} { allow read: if true; allow create, update, delete: if isLibraryAdmin(); }
+  }
+}

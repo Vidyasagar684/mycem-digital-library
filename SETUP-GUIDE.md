@@ -1,0 +1,87 @@
+# MSR-MyCEM Digital Library — Complete Portal Package (v4)
+
+## Included in this package
+- Responsive public digital library portal with MSR-MyCEM branding and logo.
+- Existing academic resources and links, including New Arrivals, VTU resources, previous question papers, research support and open-access resources.
+- Library statistics panel with current overall figures: 10,633 books/volumes, 1,250 titles and 32 new-arrival volumes/copies. Department-wise volume counts are intentionally not invented; enter verified figures through the administrator panel.
+- Notices and circulars section backed by Firestore.
+- Newspaper Clippings Archive connected to the published Google Sheets CSV feed, with search and category filtering and Google Drive PDF links.
+- Firebase Email/Password administrator sign-in and dashboard for the two authorised library accounts.
+- Firestore rules restricting content changes to the two listed administrators.
+- Google Analytics 4 integration point using the supplied Measurement ID.
+- PWA manifest, icons and service worker.
+- Koha OPAC integration is intentionally deferred until the institution's Koha upgrade is complete.
+
+## Institution configuration already included
+Firebase project: `msr-mycem-digital-library`
+
+Administrator email allowlist:
+- `Librarian@mycem.edu.in`
+- `mycemlibrary80@gmail.com`
+
+Library hours: Monday–Saturday, 9:00 AM–5:00 PM
+Library contact: `Librarian@mycem.edu.in`
+
+The Firebase browser configuration in `config.js` is a public web-app configuration, not a service-account secret. Never add service-account JSON, private keys or passwords to this repository.
+
+## Firebase requirements
+1. In Firebase Authentication, enable Email/Password and ensure the two administrator accounts exist.
+2. Create/retain the Cloud Firestore database.
+3. Publish the included `firestore.rules` in Firebase Console → Firestore Database → Rules.
+4. The rules allow public reads only for the portal's public content collections (`publicContent`, `notices`, `clippings`) and restrict writes to the two administrator emails.
+5. Do not store confidential or personal records in these public-read collections.
+
+### Firebase Storage limitation
+Firebase Storage uploads may require upgrading the project to the Blaze billing plan. Do not upgrade unless the institution has approved billing. The clipping dashboard also accepts a public HTTPS file URL, so for now upload PDFs/images manually to the library Google Drive, set sharing to **Anyone with the link – Viewer**, and paste that link into the clipping form if using the Firebase clipping form. The main public Newspaper Clippings archive reads from Google Sheets + Drive and does not require Firebase Storage uploads.
+
+## Newspaper Clippings — Google Sheets workflow
+The live CSV feed is already configured in `config.js`:
+`googleSheet.newspaperClippingsCsv`
+
+Expected header columns:
+1. Sl. No.
+2. Newspaper Name
+3. Publication Date
+4. Headline
+5. Category
+6. File Type
+7. Google Drive PDF Link
+8. Uploaded On
+
+Workflow:
+1. Upload the PDF/image into the `01 – Newspaper Clippings` Google Drive folder.
+2. Set the file to **Anyone with the link – Viewer**.
+3. Add the metadata and Drive share link as a new row in the Newspaper Clippings Google Sheet.
+4. Keep the sheet published as CSV and automatic republishing enabled.
+5. The portal fetches the CSV when a visitor opens the page. If a new row does not appear immediately, refresh the page; the browser/service-worker cache may also need a hard refresh.
+
+Do not add confidential documents to this public sheet or its linked Drive folder.
+
+## Administrator dashboard
+1. Open the public portal and select **Administrator access** at the bottom.
+2. Sign in with one of the two authorised Firebase accounts.
+3. Use **Statistics** to enter total volumes, titles and department-wise figures. Enter one department per line in this format:
+   `Department name | volume count`
+4. Use **Notices** to publish notices/circulars with audience, type, message and optional HTTPS attachment.
+5. The Clippings tab is a legacy/manual Firebase option. For the live public newspaper archive, use Google Sheets + Drive as described above.
+
+The dashboard is a frontend interface; Firestore rules enforce administrator write access. Do not share administrator passwords.
+
+## Google Analytics
+The GA4 Measurement ID `G-JW3Z1JLCM3` is configured in `config.js`. Confirm the GA4 property is active and verify incoming traffic in the Analytics Realtime report after deployment. Analytics reports aggregate website activity; they are not an individual student tracking system.
+
+## GitHub Pages deployment
+1. Back up the current GitHub repository.
+2. Extract this ZIP.
+3. Upload/replace all files in the repository's published root (keep the files at the root, not inside an extra nested folder).
+4. Commit the changes to the branch/folder configured for GitHub Pages.
+5. Open the published website and hard-refresh with `Ctrl + Shift + R`.
+6. Test the public resource links, newspaper archive, statistics and notice areas.
+7. Test administrator sign-in using each authorised account.
+
+## Not yet included / pending institutional work
+- Koha OPAC live integration (deferred until the Koha upgrade is complete).
+- Automated Google Drive file upload from the admin panel; the current supported workflow is manual Drive upload + paste the public link into the sheet.
+- Department-wise collection numbers must be entered from verified library records.
+- Firebase Storage direct uploads are subject to the project's current billing-plan requirements.
+- This package has been checked for archive integrity and JavaScript syntax, but the live Firebase login, live CSV fetch and GitHub Pages deployment must still be tested in the institution's browser/environment.

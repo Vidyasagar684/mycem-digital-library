@@ -1,0 +1,8 @@
+MSR-MyCEM Digital Library — v4 consolidated package
+
+Consolidates the existing responsive portal and the Newspaper Clippings Google Sheets CSV integration.
+Retains the existing resource sections, college branding, statistics, notices/circulars, administrator interface, Firebase configuration, Analytics integration and PWA files.
+Displays the confirmed overall library figures (10,633 volumes/books, 1,250 titles, 6 departments and 32 new-arrival volumes/copies) as initial figures; department-wise collection values remain awaiting verified entry.
+Updates the setup guide to reflect the actual Google Sheets + Google Drive workflow and Firebase Storage billing limitation.
+Bumps the service worker cache version to v8.
+Koha integration remains deferred pending the institution's Koha upgrade.

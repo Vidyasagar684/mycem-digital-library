@@ -62,6 +62,24 @@ h1{font-size:clamp(40px,5.5vw,62px);line-height:1.02}.hero p{font-size:15px;line
 @media(max-width:760px){nav{padding:14px 18px}.navlinks a:not(.nav-cta){display:none}.hero{padding:0 14px}.hero-panel{padding:37px 25px;min-height:340px}.hero-mark{right:-35px;bottom:10px;font-size:90px;width:160px;height:160px;opacity:.65}.hero-copy{max-width:100%}.hero p{max-width:390px}.hero-actions{max-width:290px}.btn{padding:12px 13px}main{padding:24px 15px 45px}.searchbar{margin:-48px 5px 26px}.install{font-size:10px;padding:11px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:14px;gap:10px;min-height:100px}.ico{width:38px;height:38px;flex-basis:38px;font-size:17px}.card strong{font-size:12px}.card small{font-size:10px}.arrival-feature{grid-template-columns:1fr;padding:19px}.arrival-actions{padding-left:75px}.duo{grid-template-columns:1fr}.section{margin:30px 0}.section h2{font-size:22px}.contact{align-items:flex-start;flex-direction:column}}
 @media(max-width:420px){.grid{grid-template-columns:1fr}.card{min-height:78px}.arrival-left{align-items:flex-start}.arrival-actions{padding-left:0}.section-head{align-items:flex-start;flex-direction:column}.hero-panel{min-height:360px}}
 </style>
+
+<style>
+.live-tag,.panel-chip{display:inline-flex;align-items:center;border:1px solid #d9e3ed;background:#fff;color:#65758a;border-radius:30px;padding:7px 11px;font-size:9px;letter-spacing:1.3px;font-weight:800;white-space:nowrap}
+.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:16px}
+.stat-card{background:linear-gradient(145deg,#fff,#f8fafc);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 20px #10274708;display:grid;gap:8px}
+.stat-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:#eaf0f6;color:#18395f;font-size:18px}
+.stat-label{font-size:11px;color:var(--muted);font-weight:700}.stat-card strong{font-family:"Rajdhani",sans-serif;font-size:34px;color:var(--navy);line-height:1}.stat-card small{font-size:10px;color:#8a97a8}
+.data-panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:0 8px 22px #10274708}
+.panel-heading{display:flex;justify-content:space-between;align-items:start;gap:12px}.panel-heading b{color:var(--navy);font-size:14px}.panel-heading p{margin:5px 0 16px;color:var(--muted);font-size:11px}
+.department-list{display:grid;gap:12px}.department-row{display:grid;grid-template-columns:minmax(120px,1fr) 2fr 55px;align-items:center;gap:12px;font-size:11px;color:#526278}.department-track{height:8px;background:#edf1f5;border-radius:20px;overflow:hidden}.department-track span{display:block;height:100%;background:linear-gradient(90deg,#17395f,#d7b65d);border-radius:20px}.department-value{text-align:right;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+.notice-list{display:grid;gap:12px}.notice-item{background:#fff;border:1px solid var(--line);border-radius:15px;padding:19px 21px;display:grid;grid-template-columns:auto 1fr;gap:14px}.notice-mark{width:39px;height:39px;border-radius:12px;background:#eef3f8;color:#17395f;display:grid;place-items:center;font-size:17px}.notice-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:#8b98a9;font-size:10px}.notice-type{background:#f5efdf;color:#8a6c24;padding:4px 8px;border-radius:20px;font-weight:800}.notice-item h3{font-size:14px;color:var(--navy);margin:8px 0 6px}.notice-item p{font-size:12px;color:#65758a;line-height:1.65;margin:0;white-space:pre-wrap}.notice-item a{display:inline-block;margin-top:10px;color:#8a6c24;font-size:11px;font-weight:800;text-decoration:none}
+.archive-tools{display:flex;gap:10px;margin-bottom:15px}.archive-tools input,.archive-tools select{font:inherit;font-size:12px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:12px 14px;color:var(--ink)}.archive-tools input{flex:1;min-width:0}.clipping-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.clip-card{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 7px 18px #10274708}.clip-preview{height:145px;background:linear-gradient(135deg,#e9eef4,#f8f9fb);display:grid;place-items:center;color:#73839a;font-size:38px;overflow:hidden}.clip-preview img{width:100%;height:100%;object-fit:cover}.clip-info{padding:15px}.clip-info h3{font-size:13px;line-height:1.45;color:var(--navy);margin:0 0 8px}.clip-info p{font-size:10px;color:var(--muted);margin:0 0 10px}.clip-info a{font-size:10px;color:#8a6c24;font-weight:800;text-decoration:none}
+.empty-panel{grid-column:1/-1;text-align:center;background:#fff;border:1px dashed #ccd7e3;border-radius:15px;padding:28px;color:var(--muted)}.empty-panel span{display:block;font-size:25px;color:#a98a3e;margin-bottom:7px}.empty-panel b{display:block;color:var(--navy);font-size:13px}.empty-panel p,.empty-state{font-size:11px;line-height:1.6;margin:6px 0 0}.admin-link{margin-top:17px;border:1px solid #62748a;background:transparent;color:#dce4ee;border-radius:8px;padding:8px 12px;font:700 10px "Space Grotesk";cursor:pointer}.footer-note{display:block;margin-top:10px;font-size:9px;color:#8190a3}
+.admin-overlay{position:fixed;inset:0;z-index:1000;background:rgba(4,15,30,.72);backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:18px}.admin-overlay.open{display:flex}.admin-dialog{position:relative;width:min(680px,100%);max-height:min(92vh,900px);overflow:auto;background:#f8fafc;border-radius:20px;padding:27px;box-shadow:0 30px 90px #0006}.admin-close{position:absolute;right:18px;top:14px;border:0;background:transparent;font-size:28px;color:#6a7889;cursor:pointer}.admin-brand{display:flex;align-items:center;gap:12px;margin-bottom:23px}.admin-brand>span{width:46px;height:46px;border-radius:14px;background:#0b2545;color:#e3c56d;display:grid;place-items:center;font:700 20px Rajdhani}.admin-brand b{display:block;color:#0b2545;font-size:16px}.admin-brand small{display:block;margin-top:3px;color:#8a6c24;font-size:9px;letter-spacing:1.5px;font-weight:800}.admin-intro,.form-help{font-size:12px;color:#65758a;line-height:1.6}.admin-dialog label{display:block;margin:14px 0;color:#34465d;font-size:11px;font-weight:800}.admin-dialog label small{display:block;font-weight:500;color:#7c8999;margin:5px 0}.admin-dialog input,.admin-dialog textarea,.admin-dialog select{display:block;width:100%;margin-top:7px;border:1px solid #d8e1eb;border-radius:9px;background:#fff;padding:11px 12px;font:12px "Space Grotesk";color:#17263b;outline:none}.admin-dialog input:focus,.admin-dialog textarea:focus,.admin-dialog select:focus{border-color:#8ba6c2;box-shadow:0 0 0 3px #dce8f4}.admin-primary{border:0;border-radius:9px;background:#0b2545;color:white;padding:12px 17px;font:700 11px "Space Grotesk";cursor:pointer}.admin-primary:hover{background:#1b4770}.admin-message{font-size:11px;color:#7b6a3e;line-height:1.5;min-height:16px}.admin-topline{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#536176}.admin-logout{border:1px solid #d5dee8;background:white;border-radius:8px;padding:7px 10px;font-size:10px;cursor:pointer}.admin-tabs{display:flex;gap:7px;border-bottom:1px solid #dce4ed;margin:17px 0}.admin-tab{border:0;background:transparent;padding:10px 12px;color:#718096;font:700 11px "Space Grotesk";cursor:pointer;border-bottom:2px solid transparent}.admin-tab.active{color:#0b2545;border-color:#d7b65d}.admin-pane h3{color:#0b2545;font:600 19px "Space Grotesk";margin:14px 0 5px}.form-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.admin-footnote{border-top:1px solid #e0e6ed;padding-top:12px;color:#8b98a9;font-size:9px;line-height:1.5;margin-top:22px}
+@media(max-width:760px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.clipping-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.navlinks{gap:10px;overflow-x:auto}.navlinks a{white-space:nowrap;font-size:11px}.live-tag{display:none}}
+@media(max-width:520px){.stats-grid{gap:8px}.stat-card{padding:14px}.stat-card strong{font-size:29px}.archive-tools{flex-direction:column}.clipping-grid{grid-template-columns:1fr}.form-two{grid-template-columns:1fr}.admin-dialog{padding:21px}.department-row{grid-template-columns:1fr 1fr 40px}.section-head{gap:8px}}
+</style>
+
 </head>
 <body>
 <div class="topbar"></div>
@@ -70,7 +88,7 @@ h1{font-size:clamp(40px,5.5vw,62px);line-height:1.02}.hero p{font-size:15px;line
     <img class="brand-logo" src="./mycem-college-logo.webp" alt="MSR-MyCEM college logo"><div><div class="brand-name">MSR - Mysore College of Engineering and Management</div><div class="brand-sub">MSR-MyCEM · DIGITAL LIBRARY</div></div>
   </a>
   <div class="navlinks">
-    <a href="#resources">Resources</a><a href="#research">Research</a><a href="#contact">Contact</a>
+    <a href="#resources">Resources</a><a href="#statistics">Statistics</a><a href="#notices">Notices</a><a href="#newspaper">Newspaper</a><a href="#research">Research</a><a href="#contact">Contact</a>
     <a class="nav-cta" href="https://forms.gle/12xXN7p4H1TmcKK18" target="_blank" rel="noopener">Suggest a Book ↗</a>
   </div>
 </nav>
@@ -137,6 +155,35 @@ h1{font-size:clamp(40px,5.5vw,62px);line-height:1.02}.hero p{font-size:15px;line
     </div>
   </section>
 
+
+  <section class="section" id="statistics">
+    <div class="section-head"><div><div class="kicker">A snapshot of our collection</div><h2>Library at a Glance</h2><p class="section-desc">Current overall collection figures. Department-wise figures can be updated by the library administrator.</p></div><span class="live-tag">LIBRARY PROFILE</span></div>
+    <div class="stats-grid" id="statsGrid">
+      <article class="stat-card"><span class="stat-icon">▤</span><span class="stat-label">Total volumes</span><strong id="statVolumes">10,633</strong><small>Latest verified figure</small></article>
+      <article class="stat-card"><span class="stat-icon">▧</span><span class="stat-label">Distinct titles</span><strong id="statTitles">1,250</strong><small>Latest verified figure</small></article>
+      <article class="stat-card"><span class="stat-icon">⌂</span><span class="stat-label">Departments covered</span><strong id="statDepartments">6</strong><small>Based on published data</small></article>
+      <article class="stat-card"><span class="stat-icon">↗</span><span class="stat-label">New arrivals</span><strong id="statArrivals">32</strong><small>Current register</small></article>
+    </div>
+    <div class="data-panel"><div class="panel-heading"><div><b>Department-wise collection</b><p>Updated by the library administrator</p></div><span class="panel-chip">COLLECTION PROFILE</span></div><div id="departmentStats" class="department-list"><p class="empty-state">Department-wise statistics will be displayed here after the library publishes verified data.</p></div></div>
+  </section>
+  <section class="section" id="notices">
+    <div class="section-head"><div><div class="kicker">Official library communication</div><h2>Notices & Circulars</h2><p class="section-desc">Important announcements, circulars and messages for students and faculty.</p></div><span class="live-tag">LATEST UPDATES</span></div>
+    <div class="notice-list" id="noticeList"><div class="empty-panel"><span>✧</span><b>No notices published yet</b><p>New library notices and circulars will appear here.</p></div></div>
+  </section>
+  <section class="section" id="newspaper">
+    <div class="section-head"><div><div class="kicker">Current affairs and institutional archive</div><h2>Newspaper Clippings Archive</h2><p class="section-desc">Browse library-curated newspaper clippings by date, category and keyword.</p></div><span class="live-tag">DIGITAL ARCHIVE</span></div>
+    <div class="archive-tools"><input id="clipSearch" type="search" placeholder="Search clippings by title or topic…" aria-label="Search newspaper clippings"><select id="clipCategory" aria-label="Filter clippings"><option value="">All categories</option><option>Politics</option><option>Education</option><option>Technology</option><option>Research</option><option>Science</option><option>Engineering</option><option>Karnataka News</option><option>National News</option><option>International News</option><option>College News</option><option>Other</option></select></div>
+    <p class="form-help" id="clippingFeedStatus" aria-live="polite">Loading the latest clippings from the library Google Sheet…</p><div class="clipping-grid" id="clippingGrid"><div class="empty-panel"><span>▤</span><b>Loading newspaper clippings</b><p>Published clippings will appear here with their date and category.</p></div></div>
+  </section>
+  <section class="section" id="services">
+    <div class="section-head"><div><div class="kicker">Library information</div><h2>Library Services & Information</h2><p class="section-desc">Essential information and services for the academic community.</p></div></div>
+    <div class="grid">
+      <a class="card" href="#contact"><span class="ico">◷</span><span><strong>Library Assistance</strong><small>Contact the librarian for circulation, access and research assistance.</small><span class="arrow">Get assistance ↗</span></span></a>
+      <a class="card" href="#resources"><span class="ico">▣</span><span><strong>Digital Learning Resources</strong><small>Explore subscribed and open-access academic resources.</small><span class="arrow">Explore resources ↗</span></span></a>
+      <a class="card" href="#suggest"><span class="ico">✦</span><span><strong>Collection Development</strong><small>Recommend books and help improve the library collection.</small><span class="arrow">Suggest a book ↗</span></span></a>
+    </div>
+  </section>
+
   <section class="section" id="contact">
     <div class="section-head"><div><div class="kicker">We are here to help</div><h2>Ask the Librarian</h2></div></div>
     <div class="contact">
@@ -146,7 +193,7 @@ h1{font-size:clamp(40px,5.5vw,62px);line-height:1.02}.hero p{font-size:15px;line
   </section>
   <p class="empty" id="empty">No matching resources found. Try another search term.</p>
 </main>
-<footer class="footer"><div class="footer-inner"><div class="goldline"></div><strong>MSR-MyCEM Digital Library</strong><p>MSR - Mysore College of Engineering and Management<br>Knowledge • Research • Learning</p></div></footer>
+<footer class="footer"><div class="footer-inner"><div class="goldline"></div><strong>MSR-MyCEM Digital Library</strong><p>MSR - Mysore College of Engineering and Management<br>Knowledge • Research • Learning</p><button class="admin-link" id="adminOpen" type="button">Administrator access</button><span class="footer-note">Public access · Managed by MSR-MyCEM Library</span></div></footer>
 <script>
 const search=document.getElementById('search');
 const cards=[...document.querySelectorAll('.card')];
@@ -165,4 +212,33 @@ window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();ins
 installBtn.addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installBtn.style.display='none';});
 if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.error));}
 </script>
+
+<div class="admin-overlay" id="adminOverlay" aria-hidden="true">
+<section class="admin-dialog" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+<button class="admin-close" id="adminClose" aria-label="Close administrator panel">×</button>
+<div class="admin-brand"><span>MSR</span><div><b id="adminTitle">Library Administration</b><small>SECURE CONTENT MANAGEMENT</small></div></div>
+<div id="adminLoginView" class="admin-login">
+<p class="admin-intro">Sign in with an authorised library administrator account.</p>
+<label>Email address<input id="adminEmail" type="email" autocomplete="username" placeholder="Administrator email"></label>
+<label>Password<input id="adminPassword" type="password" autocomplete="current-password" placeholder="Password"></label>
+<button class="admin-primary" id="adminLogin" type="button">Sign in securely</button>
+<p class="admin-message" id="adminLoginMessage" role="status">Administrator accounts must first be created in Firebase Authentication.</p>
+</div>
+<div id="adminPanelView" hidden>
+<div class="admin-topline"><span id="adminIdentity"></span><button class="admin-logout" id="adminLogout" type="button">Sign out</button></div>
+<div class="admin-tabs" role="tablist"><button class="admin-tab active" data-tab="stats" type="button">Statistics</button><button class="admin-tab" data-tab="notice" type="button">Notices</button><button class="admin-tab" data-tab="clipping" type="button">Clippings</button></div>
+<div class="admin-pane" id="pane-stats"><h3>Library collection statistics</h3><p class="form-help">Enter verified figures from your library records.</p>
+<div class="form-two"><label>Total volumes<input id="fVolumes" type="number" min="0" placeholder="Total volumes"></label><label>Distinct titles<input id="fTitles" type="number" min="0" placeholder="Distinct titles"></label></div>
+<label>Department-wise collection <small>One department per line: Department name | number of volumes</small><textarea id="fDepartments" rows="6" placeholder="Computer Science | 0&#10;Mechanical Engineering | 0"></textarea></label><button class="admin-primary" id="saveStats" type="button">Publish statistics</button><p class="admin-message" id="statsMessage" role="status"></p></div>
+<div class="admin-pane" id="pane-notice" hidden><h3>Publish a notice or circular</h3>
+<label>Title<input id="nTitle" maxlength="150" placeholder="Notice title"></label>
+<div class="form-two"><label>Audience<select id="nAudience"><option>All</option><option>Students</option><option>Faculty</option><option>Staff</option></select></label><label>Type<select id="nType"><option>Notice</option><option>Circular</option><option>Announcement</option><option>Message</option></select></label></div>
+<label>Message<textarea id="nBody" rows="5" maxlength="5000" placeholder="Write the announcement…"></textarea></label><label>Attachment URL (optional)<input id="nUrl" type="url" placeholder="https://…"></label><button class="admin-primary" id="publishNotice" type="button">Publish notice</button><p class="admin-message" id="noticeMessage" role="status"></p></div>
+<div class="admin-pane" id="pane-clipping" hidden><h3>Add a newspaper clipping</h3><label>Headline / title<input id="cTitle" maxlength="180" placeholder="Clipping title"></label>
+<div class="form-two"><label>Publication date<input id="cDate" type="date"></label><label>Category<select id="cCategory"><option>Education</option><option>Technology</option><option>Research</option><option>Career</option><option>Campus</option><option>General</option></select></label></div>
+<label>Newspaper / source<input id="cSource" maxlength="100" placeholder="Newspaper name"></label><label>Upload clipping (PDF or image)<input id="cFile" type="file" accept="application/pdf,image/jpeg,image/png,image/webp"></label><label>Or provide a public file URL<input id="cUrl" type="url" placeholder="https://…"></label><button class="admin-primary" id="publishClipping" type="button">Upload and publish clipping</button><p class="admin-message" id="clippingMessage" role="status"></p></div>
+<p class="admin-footnote">Content is stored in your configured Firebase project. Restrict access to the two authorised library accounts.</p></div>
+</section></div>
+<script src="./config.js"></script><script type="module" src="./app.js"></script>
+
 </body></html>

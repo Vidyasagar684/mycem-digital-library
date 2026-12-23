@@ -1,0 +1,16 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isLibraryAdmin() {
+      return request.auth != null && request.auth.token.email in [
+        "Librarian@mycem.edu.in", "mycemlibrary80@gmail.com"
+      ];
+    }
+    match /clippings/{allPaths=**} {
+      allow read: if true;
+      allow write: if isLibraryAdmin()
+        && request.resource.size < 15 * 1024 * 1024
+        && request.resource.contentType.matches('(image/.*|application/pdf)');
+    }
+  }
+}
