@@ -119,12 +119,28 @@ body{background:radial-gradient(ellipse at 12% 8%,rgba(216,183,93,.08),transpare
 
 
 <style>
-/* Highlight the library identity beneath the college name */
-.library-brand-title{display:inline-flex;align-items:center;margin-top:7px;padding:5px 11px;border-radius:7px;background:linear-gradient(100deg,#102f52,#1b5277);border:1px solid #d9b653;color:#ffe6a0;font-family:"Rajdhani","Space Grotesk",sans-serif;font-size:clamp(15px,1.45vw,19px);font-weight:700;letter-spacing:.65px;line-height:1.15;text-transform:none;box-shadow:0 4px 11px rgba(8,29,56,.16)}
+/* v16: backgroundless, dimensional gold library wordmark */
+.library-brand-title{display:block;width:max-content;max-width:100%;margin-top:5px;padding:0;border:0;border-radius:0;background:none;color:#b88719;font-family:"Rajdhani","Space Grotesk",sans-serif;font-size:clamp(19px,2vw,27px);font-weight:800;letter-spacing:1.05px;line-height:1.05;text-transform:none;box-shadow:none;-webkit-text-stroke:.25px #f8e6a8;text-shadow:0 1px 0 #fff1bd,0 2px 0 #d6ad49,0 3px 0 #b98a24,0 4px 0 #8c6417,0 7px 12px rgba(91,63,9,.22)}
 .arrival-carousel-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 8px}.carousel-hint{font-size:11px;color:#718096;font-weight:600;letter-spacing:.15px}.carousel-buttons{display:flex;gap:8px}.carousel-buttons button{width:38px;height:38px;border:1px solid #d7c18a;border-radius:11px;background:linear-gradient(145deg,#fff,#f6edda);color:#102f52;font-size:25px;line-height:1;cursor:pointer;box-shadow:0 4px 10px rgba(16,39,71,.08);transition:transform .2s,background .2s}.carousel-buttons button:hover{transform:translateY(-2px);background:#f1dfb0}.carousel-buttons button:focus-visible{outline:3px solid #d9b653;outline-offset:2px}
 .new-arrivals-grid{display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;padding:5px 2px 16px;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x pan-y}.new-arrivals-grid::-webkit-scrollbar{display:none}.new-arrivals-grid .book-card{flex:0 0 calc((100% - 48px)/4);scroll-snap-align:start;scroll-snap-stop:always}.new-arrivals-grid .empty-panel{min-width:100%}
 @media(max-width:760px){.library-brand-title{font-size:15px;padding:5px 9px;letter-spacing:.35px}.new-arrivals-grid{gap:9px}.new-arrivals-grid .book-card{flex-basis:calc((100% - 18px)/3)}.new-arrivals-grid .book-cover{height:125px}.carousel-hint{font-size:10px}}
 @media(max-width:420px){.new-arrivals-grid{gap:7px}.new-arrivals-grid .book-card{flex-basis:calc((100% - 14px)/3)}.new-arrivals-grid .book-cover{height:108px}.arrival-carousel-controls{margin-top:14px}}
+/* v16: cover-flow / 3D gallery inspired by the supplied references */
+.new-arrivals-grid{perspective:1100px;perspective-origin:50% 45%;padding:18px 3px 24px;scroll-padding-inline:3px;align-items:stretch}
+.new-arrivals-grid .book-card{transform:translateZ(-12px) rotateY(0deg) scale(.94);transform-origin:center center;transition:transform .42s cubic-bezier(.2,.75,.25,1),box-shadow .42s,opacity .42s;will-change:transform;box-shadow:0 13px 26px rgba(8,29,56,.12);border-color:#d8e0e9}
+.new-arrivals-grid .book-card.is-center{transform:translateZ(48px) rotateY(0deg) scale(1.045);z-index:2;box-shadow:0 22px 36px rgba(8,29,56,.2);border-color:#d7b653}
+.new-arrivals-grid .book-card.is-left{transform:translateZ(-10px) rotateY(13deg) scale(.91);}
+.new-arrivals-grid .book-card.is-right{transform:translateZ(-10px) rotateY(-13deg) scale(.91);}
+.new-arrivals-grid .book-card.is-far{transform:translateZ(-42px) rotateY(20deg) scale(.84);opacity:.82}
+.new-arrivals-grid .book-cover{background:linear-gradient(145deg,#f7f9fc,#e9eef4)}
+/* New and recently published notices receive a restrained attention pulse */
+.notice-item.is-new-notice{position:relative;border-color:#d9b653;box-shadow:0 8px 24px rgba(190,145,39,.12);animation:noticeGlow 2.4s ease-in-out infinite}
+.notice-item.is-new-notice:after{content:"NEW";position:absolute;top:12px;right:13px;padding:4px 8px;border-radius:20px;background:#b88719;color:#fff;font:800 9px "Space Grotesk",sans-serif;letter-spacing:1px;animation:newTagPulse 1.6s ease-in-out infinite}
+.notice-item.is-new-notice .notice-type{background:#fff0c5;color:#805d10}
+@keyframes noticeGlow{0%,100%{box-shadow:0 8px 24px rgba(190,145,39,.10)}50%{box-shadow:0 10px 30px rgba(190,145,39,.24)}}
+@keyframes newTagPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.72;transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.notice-item.is-new-notice,.notice-item.is-new-notice:after{animation:none!important}.new-arrivals-grid .book-card{transition:none!important}}
+@media(max-width:760px){.library-brand-title{font-size:clamp(18px,4vw,23px);letter-spacing:.55px}.new-arrivals-grid{perspective:850px;padding-top:14px}.new-arrivals-grid .book-card.is-left{transform:rotateY(10deg) scale(.94)}.new-arrivals-grid .book-card.is-right{transform:rotateY(-10deg) scale(.94)}}
 </style>
 
 </head>

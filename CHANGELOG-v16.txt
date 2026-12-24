@@ -1,0 +1,8 @@
+MSR-MyCEM Digital Library — v16
+
+- Removed the background, border and box treatment from the library name. It is now a larger, backgroundless dimensional gold wordmark with subtle 3D text depth.
+- Reworked New Arrivals into a perspective cover-flow carousel inspired by the two user-provided visual references: centered cover is prominent; neighbouring covers angle away in 3D.
+- Arrow controls move exactly one book smoothly; touch swipe and keyboard arrow navigation remain supported.
+- Notices/circulars published within the last seven days receive a subtle gold pulse and a blinking NEW tag to attract attention. Older notices remain calm and readable.
+- Bumped service-worker cache to v16.
+- Retained the Google Drive + Google Sheet newspaper clipping workflow, Firebase notices/statistics and existing branding.
