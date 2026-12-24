@@ -1,0 +1,10 @@
+MSR-MyCEM Digital Library v17 — Mobile Header and Dual 3D Coverflow
+
+- Fixed mobile brand layout: college name and golden library wordmark wrap within the header; navigation and Suggest a Book action move to a separate row.
+- Refined the gold wordmark to use crisp, restrained dimensional text without a background, border, or blurred glow.
+- Reworked New Arrivals into a centre-focused 3D cover-flow carousel. The centred book enlarges and sharpens; adjacent and distant covers recede in perspective.
+- Added the same 3D cover-flow carousel, swipe/scroll support, and previous/next controls to Newspaper Clippings.
+- Added live centre-card tracking during scrolling and keyboard arrow navigation.
+- Recent notices published within seven days receive the NEW attention treatment.
+- Retained Google Drive + Google Sheet clipping workflow and existing Firebase notices/statistics.
+- Updated service worker cache to v17.
