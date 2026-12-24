@@ -1,0 +1,9 @@
+MSR-MyCEM Digital Library v15 – Visual identity and New Arrivals carousel
+
+- Made the “MSR-MyCEM Digital Library” identity beneath the college name larger, clearer and more prominent with a navy-and-gold highlight.
+- Converted New Arrivals into a horizontally scrollable, snap-aligned book carousel.
+- Added smooth previous/next controls that advance exactly one book at a time.
+- Enabled touch swipe/drag scrolling and keyboard left/right navigation.
+- Preserved the compact three-cover mobile layout.
+- Retained the Google Drive + Google Sheet newspaper clipping workflow; no Firebase Storage upload is used for clippings.
+- Bumped the service-worker cache to v15 so deployed clients can receive the update.

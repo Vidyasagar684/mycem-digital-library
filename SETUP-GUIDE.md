@@ -66,9 +66,9 @@ Do not add confidential documents to this public sheet or its linked Drive folde
 3. Use **Statistics** to enter total volumes, titles and department-wise figures. Enter one department per line in this format:
    `Department name | volume count`
 4. Use **Notices** to publish notices/circulars with audience, type, message and optional HTTPS attachment.
-5. The Clippings tab is a legacy/manual Firebase option. For the live public newspaper archive, use Google Sheets + Drive as described above.
+5. Use the Clippings tab for the Google Drive + Google Sheets workflow. Firebase Storage uploads are disabled; the public archive reads the published spreadsheet CSV feed.
 
-The dashboard is a frontend interface; Firestore rules enforce administrator write access. Do not share administrator passwords.
+The dashboard is a frontend interface; Firestore rules enforce administrator write access. Newspaper clipping files are hosted in Google Drive and their metadata is maintained in the Google Sheet; the website does not upload clipping files to Firebase Storage. Do not share administrator passwords.
 
 ## Google Analytics
 The GA4 Measurement ID `G-JW3Z1JLCM3` is configured in `config.js`. The portal sends standard page views plus `library_section_view` and `library_navigation` events. Verify incoming traffic in Analytics → Reports → Realtime and page activity in Reports → Engagement → Pages and screens. Ad blockers, browser privacy settings or an incorrect GA4 property can prevent some visits from appearing. Analytics reports aggregate website activity; they are not an individual student tracking system.

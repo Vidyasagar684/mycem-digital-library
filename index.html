@@ -117,12 +117,22 @@ body{background:radial-gradient(ellipse at 12% 8%,rgba(216,183,93,.08),transpare
 
 
 
+
+<style>
+/* Highlight the library identity beneath the college name */
+.library-brand-title{display:inline-flex;align-items:center;margin-top:7px;padding:5px 11px;border-radius:7px;background:linear-gradient(100deg,#102f52,#1b5277);border:1px solid #d9b653;color:#ffe6a0;font-family:"Rajdhani","Space Grotesk",sans-serif;font-size:clamp(15px,1.45vw,19px);font-weight:700;letter-spacing:.65px;line-height:1.15;text-transform:none;box-shadow:0 4px 11px rgba(8,29,56,.16)}
+.arrival-carousel-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 8px}.carousel-hint{font-size:11px;color:#718096;font-weight:600;letter-spacing:.15px}.carousel-buttons{display:flex;gap:8px}.carousel-buttons button{width:38px;height:38px;border:1px solid #d7c18a;border-radius:11px;background:linear-gradient(145deg,#fff,#f6edda);color:#102f52;font-size:25px;line-height:1;cursor:pointer;box-shadow:0 4px 10px rgba(16,39,71,.08);transition:transform .2s,background .2s}.carousel-buttons button:hover{transform:translateY(-2px);background:#f1dfb0}.carousel-buttons button:focus-visible{outline:3px solid #d9b653;outline-offset:2px}
+.new-arrivals-grid{display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;padding:5px 2px 16px;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x pan-y}.new-arrivals-grid::-webkit-scrollbar{display:none}.new-arrivals-grid .book-card{flex:0 0 calc((100% - 48px)/4);scroll-snap-align:start;scroll-snap-stop:always}.new-arrivals-grid .empty-panel{min-width:100%}
+@media(max-width:760px){.library-brand-title{font-size:15px;padding:5px 9px;letter-spacing:.35px}.new-arrivals-grid{gap:9px}.new-arrivals-grid .book-card{flex-basis:calc((100% - 18px)/3)}.new-arrivals-grid .book-cover{height:125px}.carousel-hint{font-size:10px}}
+@media(max-width:420px){.new-arrivals-grid{gap:7px}.new-arrivals-grid .book-card{flex-basis:calc((100% - 14px)/3)}.new-arrivals-grid .book-cover{height:108px}.arrival-carousel-controls{margin-top:14px}}
+</style>
+
 </head>
 <body>
 <div class="topbar"></div>
 <nav>
   <a class="brand" href="#home" aria-label="MSR-MyCEM Digital Library home">
-    <img class="brand-logo" src="./mycem-college-logo.webp" alt="MSR-MyCEM college logo"><div><div class="brand-name">MSR - Mysore College of Engineering and Management</div><div class="brand-sub">MSR-MyCEM · DIGITAL LIBRARY</div></div>
+    <img class="brand-logo" src="./mycem-college-logo.webp" alt="MSR-MyCEM college logo"><div><div class="brand-name">MSR - Mysore College of Engineering and Management</div><div class="brand-sub library-brand-title">MSR-MyCEM Digital Library</div></div>
   </a>
   <div class="navlinks">
     <a href="#resources">Resources</a><a href="#statistics">Statistics</a><a href="#notices">Notices</a><a href="#newspaper">Newspaper</a><a href="#research">Research</a><a href="#contact">Contact</a>
@@ -153,7 +163,7 @@ body{background:radial-gradient(ellipse at 12% 8%,rgba(216,183,93,.08),transpare
       <div class="arrival-actions"><a class="btn btn-navy" href="https://docs.google.com/spreadsheets/d/1wAI7l61cH2SsnE3eaGLIkasNKKfSdiSHtSZk6q15XQM/edit?usp=sharing" target="_blank" rel="noopener">Open New Arrivals ↗</a></div>
     </div>
     <p class="form-help" id="arrivalsFeedStatus" aria-live="polite">Loading recently added books…</p>
-    <div class="new-arrivals-grid" id="newArrivalsGrid"><div class="empty-panel"><span>▤</span><b>Loading new arrivals</b><p>Recently added books will appear here.</p></div></div>
+    <div class="arrival-carousel-controls" aria-label="New arrivals carousel controls"><span class="carousel-hint">Swipe or use arrows to explore books</span><div class="carousel-buttons"><button type="button" id="arrivalPrev" aria-label="Previous books">‹</button><button type="button" id="arrivalNext" aria-label="Next books">›</button></div></div><div class="new-arrivals-grid" id="newArrivalsGrid" tabindex="0" aria-label="New arrivals book covers"><div class="empty-panel"><span>▤</span><b>Loading new arrivals</b><p>Recently added books will appear here.</p></div></div>
   </section>
 
   <section class="section" id="resources">
@@ -273,9 +283,11 @@ installBtn.addEventListener('click',async()=>{if(!installPrompt)return;installPr
 <label>Title<input id="nTitle" maxlength="150" placeholder="Notice title"></label>
 <div class="form-two"><label>Audience<select id="nAudience"><option>All</option><option>Students</option><option>Faculty</option><option>Staff</option></select></label><label>Type<select id="nType"><option>Notice</option><option>Circular</option><option>Announcement</option><option>Message</option></select></label></div>
 <label>Message<textarea id="nBody" rows="5" maxlength="5000" placeholder="Write the announcement…"></textarea></label><label>Attachment URL (optional)<input id="nUrl" type="url" placeholder="https://…"></label><button class="admin-primary" id="publishNotice" type="button">Publish notice</button><p class="admin-message" id="noticeMessage" role="status"></p></div>
-<div class="admin-pane" id="pane-clipping" hidden><h3>Add a newspaper clipping</h3><label>Headline / title<input id="cTitle" maxlength="180" placeholder="Clipping title"></label>
-<div class="form-two"><label>Publication date<input id="cDate" type="date"></label><label>Category<select id="cCategory"><option>Education</option><option>Technology</option><option>Research</option><option>Career</option><option>Campus</option><option>General</option></select></label></div>
-<label>Newspaper / source<input id="cSource" maxlength="100" placeholder="Newspaper name"></label><label>Upload clipping (PDF or image)<input id="cFile" type="file" accept="application/pdf,image/jpeg,image/png,image/webp"></label><label>Or provide a public file URL<input id="cUrl" type="url" placeholder="https://…"></label><button class="admin-primary" id="publishClipping" type="button">Upload and publish clipping</button><p class="admin-message" id="clippingMessage" role="status"></p></div>
+<div class="admin-pane" id="pane-clipping" hidden><h3>Newspaper clippings — Google Drive</h3>
+<p class="form-help">This archive uses Google Drive and the Newspaper Clippings Google Sheet. Firebase Storage uploads are disabled, so no billing-plan upgrade is needed for clipping files.</p>
+<ol class="form-help"><li>Upload the PDF or image to your library Google Drive folder.</li><li>In Drive, set General access to <b>Anyone with the link</b> and role to <b>Viewer</b>.</li><li>Open the Newspaper Clippings Google Sheet and add a new row with the newspaper name, publication date, headline, category, file type (PDF or Image), and Drive share link.</li><li>Wait a few moments, then refresh the public Newspaper Clippings section.</li></ol>
+<p class="form-help">The public archive reads the spreadsheet automatically. Keep the sheet published as CSV and do not add confidential material.</p>
+<a class="admin-primary" style="display:inline-block;text-decoration:none" href="https://docs.google.com/spreadsheets/d/13qgoF9AIcB3Oa6JDYwehscGT_G0yg04cy0goHQ0jyzg/edit" target="_blank" rel="noopener">Open Newspaper Clippings Sheet ↗</a></div>
 <p class="admin-footnote">Content is stored in your configured Firebase project. Restrict access to the two authorised library accounts.</p></div>
 </section></div>
 <div class="update-banner" id="updateBanner" role="status"><span>A new library app version is available.</span><button id="updateNow" type="button">Update now</button></div>
