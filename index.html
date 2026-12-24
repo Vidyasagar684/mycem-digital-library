@@ -155,6 +155,35 @@ body{background:radial-gradient(ellipse at 12% 8%,rgba(216,183,93,.08),transpare
 @media(max-width:760px){.new-arrivals-grid,.clipping-grid{gap:14px;padding:30px max(18px,calc((100% - 68vw)/2)) 38px;perspective:950px}.new-arrivals-grid .book-card,.clipping-grid .clip-card{flex-basis:68vw;width:68vw;max-width:270px}.new-arrivals-grid .book-card.is-center,.clipping-grid .clip-card.is-center{transform:translateZ(55px) scale(1.08)}.new-arrivals-grid .book-card.is-left,.clipping-grid .clip-card.is-left{transform:translateZ(-50px) rotateY(22deg) scale(.82)}.new-arrivals-grid .book-card.is-right,.clipping-grid .clip-card.is-right{transform:translateZ(-50px) rotateY(-22deg) scale(.82)}.new-arrivals-grid .book-cover{height:245px}.clipping-grid .clip-preview{height:185px}}
 @media(prefers-reduced-motion:reduce){.new-arrivals-grid .book-card,.clipping-grid .clip-card{transition:none!important}}
 </style>
+
+<style id="v18-responsive-polish">
+/* Compact, aligned identity header */
+nav{padding:10px 24px 12px;align-items:center;gap:18px}
+.brand{display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto auto;column-gap:14px;row-gap:2px;align-items:center;max-width:760px;flex:1 1 640px}
+.brand-logo{grid-column:1;grid-row:1 / span 2;width:62px;height:62px;flex-basis:62px;align-self:center}
+.brand>div{display:contents}
+.brand-name{grid-column:2;grid-row:1;font-family:'Rajdhani','Arial Narrow',sans-serif;font-size:clamp(18px,2vw,25px);font-weight:700;letter-spacing:.15px;line-height:1.05;color:#102b4c;max-width:none}
+.library-brand-title{grid-column:2;grid-row:2;display:block;margin:0;padding:0;font-family:'Rajdhani','Arial Narrow',sans-serif;font-size:clamp(19px,2.15vw,27px);font-weight:700;letter-spacing:1.1px;line-height:1.04;color:#b58a25;-webkit-text-stroke:0;text-shadow:0 1px 0 #f8e9b7,0 2px 0 #9d741d;filter:none}
+.navlinks{flex:0 1 auto;gap:16px}.navlinks a{white-space:nowrap}
+.hero{margin-top:2px}.hero-actions{display:flex;flex-direction:column;align-items:flex-start;gap:10px}.hero-actions .btn{min-width:245px;justify-content:space-between}
+/* Real centred cover-flow rail: cards are centred by scroll position, not page scrollIntoView */
+.new-arrivals-grid,.clipping-grid{display:flex;align-items:center;gap:clamp(18px,3vw,30px);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-behavior:smooth;scroll-snap-type:x mandatory;scroll-padding-inline:calc(50% - 140px);padding:22px calc(50% - 140px) 28px;perspective:1400px;perspective-origin:50% 45%;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;min-height:0}
+.new-arrivals-grid::-webkit-scrollbar,.clipping-grid::-webkit-scrollbar{display:none}
+.new-arrivals-grid .book-card,.clipping-grid .clip-card{flex:0 0 280px;width:280px;min-width:280px;scroll-snap-align:center;transform:scale(.82) rotateY(0);opacity:.82;filter:none;transition:transform .58s cubic-bezier(.22,.75,.22,1),opacity .45s,box-shadow .45s;backface-visibility:hidden;will-change:transform}
+.new-arrivals-grid .book-card.is-center,.clipping-grid .clip-card.is-center{transform:scale(1.06) translateZ(30px);opacity:1;z-index:4;box-shadow:0 24px 44px rgba(8,29,56,.22);border-color:#d7b653}
+.new-arrivals-grid .book-card.is-left,.clipping-grid .clip-card.is-left{transform:scale(.82) rotateY(18deg) translateZ(-35px);opacity:.78;z-index:2}
+.new-arrivals-grid .book-card.is-right,.clipping-grid .clip-card.is-right{transform:scale(.82) rotateY(-18deg) translateZ(-35px);opacity:.78;z-index:2}
+.new-arrivals-grid .book-card.is-far,.clipping-grid .clip-card.is-far{transform:scale(.72) translateZ(-90px);opacity:.55;z-index:1}
+.new-arrivals-grid .book-cover{height:300px;background:#f3f5f8}.new-arrivals-grid .book-cover img{object-fit:contain;image-rendering:auto;transform:none;filter:none}
+.clipping-grid .clip-preview{height:230px;background:#eef2f6}.clipping-grid .clip-preview img{object-fit:contain;background:#f4f6f8}.clipping-grid .clip-preview iframe{width:100%;height:100%;background:#fff}
+.clipping-grid .clip-card{display:flex;flex-direction:column}.clipping-grid .clip-info{flex:1}
+.arrival-carousel-controls,.clip-carousel-controls{margin:8px 0 0}.section#newspaper{margin-top:26px;margin-bottom:28px}.section#newspaper .section-head{margin-bottom:8px}.archive-tools{margin-bottom:8px}
+@media(max-width:900px){nav{flex-wrap:wrap}.brand{flex:1 1 100%}.navlinks{width:100%;justify-content:flex-start;overflow-x:auto;padding:3px 0 5px}}
+@media(max-width:760px){nav{padding:9px 16px 10px;gap:7px}.brand{grid-template-columns:52px minmax(0,1fr);column-gap:10px;row-gap:2px}.brand-logo{width:50px;height:50px;flex-basis:50px}.brand-name{font-size:clamp(16px,4.1vw,20px);line-height:1.04;letter-spacing:0}.library-brand-title{font-size:clamp(18px,4.8vw,23px);letter-spacing:.35px;line-height:1.02;text-shadow:0 1px 0 #f8e9b7,0 2px 0 #9d741d}.navlinks{gap:14px}.hero{padding:0 14px;margin-top:0}.hero-panel{padding:30px 24px;min-height:0}.hero-actions{align-items:stretch;max-width:300px}.hero-actions .btn{min-width:0;width:100%}.new-arrivals-grid,.clipping-grid{gap:12px;padding:18px calc(50% - 116px) 22px;scroll-padding-inline:calc(50% - 116px);perspective:1100px}.new-arrivals-grid .book-card,.clipping-grid .clip-card{flex-basis:232px;width:232px;min-width:232px}.new-arrivals-grid .book-card.is-center,.clipping-grid .clip-card.is-center{transform:scale(1.045) translateZ(25px)}.new-arrivals-grid .book-card.is-left,.clipping-grid .clip-card.is-left{transform:scale(.79) rotateY(17deg) translateZ(-25px)}.new-arrivals-grid .book-card.is-right,.clipping-grid .clip-card.is-right{transform:scale(.79) rotateY(-17deg) translateZ(-25px)}.new-arrivals-grid .book-cover{height:255px}.clipping-grid .clip-preview{height:205px}.section#newspaper{margin-top:20px}.archive-tools{gap:7px}}
+@media(max-width:380px){nav{padding-left:12px;padding-right:12px}.brand{grid-template-columns:46px minmax(0,1fr);column-gap:8px}.brand-logo{width:44px;height:44px;flex-basis:44px}.brand-name{font-size:15px}.library-brand-title{font-size:17px}.new-arrivals-grid,.clipping-grid{padding-left:calc(50% - 108px);padding-right:calc(50% - 108px)}.new-arrivals-grid .book-card,.clipping-grid .clip-card{flex-basis:216px;width:216px;min-width:216px}}
+@media(prefers-reduced-motion:reduce){.new-arrivals-grid .book-card,.clipping-grid .clip-card{transition:none!important}}
+</style>
+
 </head>
 <body>
 <div class="topbar"></div>
@@ -164,7 +193,6 @@ body{background:radial-gradient(ellipse at 12% 8%,rgba(216,183,93,.08),transpare
   </a>
   <div class="navlinks">
     <a href="#resources">Resources</a><a href="#statistics">Statistics</a><a href="#notices">Notices</a><a href="#newspaper">Newspaper</a><a href="#research">Research</a><a href="#contact">Contact</a>
-    <a class="nav-cta" href="https://forms.gle/12xXN7p4H1TmcKK18" target="_blank" rel="noopener">Suggest a Book ↗</a>
   </div>
 </nav>
 <section class="hero" id="home">
@@ -176,6 +204,7 @@ body{background:radial-gradient(ellipse at 12% 8%,rgba(216,183,93,.08),transpare
       <div class="hero-actions">
         <a class="btn btn-gold" href="#resources">Explore Resources <span>→</span></a>
         <a class="btn btn-outline" href="https://docs.google.com/spreadsheets/d/1wAI7l61cH2SsnE3eaGLIkasNKKfSdiSHtSZk6q15XQM/edit?usp=sharing" target="_blank" rel="noopener">Browse New Arrivals ↗</a>
+        <a class="btn btn-gold" href="https://forms.gle/12xXN7p4H1TmcKK18" target="_blank" rel="noopener">Suggest a Book ↗</a>
       </div>
     </div>
     <div class="hero-mark" aria-hidden="true">M</div>

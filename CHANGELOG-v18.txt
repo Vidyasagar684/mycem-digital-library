@@ -1,0 +1,13 @@
+MSR-MyCEM Digital Library v18 — responsive header and carousel repair
+
+- Compact aligned header: logo vertically aligns with the two-line college/library identity.
+- Library title uses a crisp Rajdhani academic display face with restrained gold depth; no background panel.
+- Suggest a Book action moved below Browse New Arrivals in the hero panel, matching the same vertical alignment.
+- Rebuilt New Arrivals and Newspaper Clippings rails with centred snap positions and desktop/mobile card sizing.
+- Centre card is sharp, larger and forward; adjacent cards are smaller with perspective. Removed blur/saturation filters.
+- Replaced scrollIntoView arrow movement with direct horizontal rail scrolling, preventing desktop page/rail movement issues.
+- Initial loaded card is centred after the sheet/feed renders.
+- Newspaper clipping archive vertical gaps and preview sizing tightened.
+- Service worker cache bumped to v18.
+
+Validation: app.js passes Node syntax check; ZIP integrity checked after packaging. Responsive CSS is defined for desktop, tablet, mobile and narrow mobile widths. Live-device visual testing is still required after deployment.
