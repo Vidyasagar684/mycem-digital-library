@@ -1,0 +1,8 @@
+MSR-MyCEM Digital Library v19 – Carousel Interaction Fix
+
+- Fixed arrow navigation by calculating the target movement from live card and rail geometry rather than offsetLeft.
+- Arrows now advance exactly one item on desktop and mobile for New Arrivals and Newspaper Clippings.
+- Initial card centering uses the same geometry calculation, avoiding incorrect initial positions.
+- Active card state updates during scrolling; the centre card enlarges and comes forward while adjacent cards recede with 3D perspective.
+- Removed image filters that could soften cover artwork; book and clipping images use crisp contain rendering.
+- Updated service-worker cache name to force clients to fetch the new files.

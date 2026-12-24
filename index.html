@@ -184,6 +184,22 @@ nav{padding:10px 24px 12px;align-items:center;gap:18px}
 @media(prefers-reduced-motion:reduce){.new-arrivals-grid .book-card,.clipping-grid .clip-card{transition:none!important}}
 </style>
 
+
+<style id="v19-carousel-interaction-fix">
+/* v19: precise centre focus, crisp artwork and working arrow-driven navigation */
+.new-arrivals-grid,.clipping-grid{position:relative;display:flex;align-items:center;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;transform-style:preserve-3d;isolation:isolate;touch-action:pan-x pan-y}
+.new-arrivals-grid .book-card,.clipping-grid .clip-card{position:relative;flex-shrink:0;scroll-snap-align:center;transform-origin:50% 50%;backface-visibility:hidden;filter:none!important;transition:transform .72s cubic-bezier(.18,.78,.22,1),opacity .55s ease,box-shadow .55s ease,border-color .55s ease;will-change:transform,opacity;opacity:.68;z-index:1}
+.new-arrivals-grid .book-card.is-center,.clipping-grid .clip-card.is-center{transform:perspective(1100px) translateZ(90px) scale(1.13)!important;opacity:1!important;z-index:8!important;box-shadow:0 30px 55px rgba(10,34,62,.27)!important;border-color:#d7b653!important}
+.new-arrivals-grid .book-card.is-left,.clipping-grid .clip-card.is-left{transform:perspective(1100px) rotateY(25deg) translateZ(-90px) scale(.78)!important;opacity:.72!important;z-index:3!important}
+.new-arrivals-grid .book-card.is-right,.clipping-grid .clip-card.is-right{transform:perspective(1100px) rotateY(-25deg) translateZ(-90px) scale(.78)!important;opacity:.72!important;z-index:3!important}
+.new-arrivals-grid .book-card.is-far,.clipping-grid .clip-card.is-far{transform:perspective(1100px) translateZ(-150px) scale(.68)!important;opacity:.38!important;z-index:1!important}
+.new-arrivals-grid .book-cover img{display:block;width:100%;height:100%;object-fit:contain!important;image-rendering:auto;filter:none!important;transform:none!important}
+.clipping-grid .clip-preview img{display:block;width:100%;height:100%;object-fit:contain!important;image-rendering:auto;filter:none!important}
+.carousel-buttons button{position:relative;z-index:20;touch-action:manipulation;pointer-events:auto;cursor:pointer}
+@media(max-width:760px){.new-arrivals-grid,.clipping-grid{padding-top:32px;padding-bottom:38px;overflow-y:hidden}.new-arrivals-grid .book-card.is-center,.clipping-grid .clip-card.is-center{transform:perspective(900px) translateZ(75px) scale(1.10)!important}.new-arrivals-grid .book-card.is-left,.clipping-grid .clip-card.is-left{transform:perspective(900px) rotateY(25deg) translateZ(-75px) scale(.76)!important}.new-arrivals-grid .book-card.is-right,.clipping-grid .clip-card.is-right{transform:perspective(900px) rotateY(-25deg) translateZ(-75px) scale(.76)!important}}
+@media(prefers-reduced-motion:reduce){.new-arrivals-grid .book-card,.clipping-grid .clip-card{transition:none!important}}
+</style>
+
 </head>
 <body>
 <div class="topbar"></div>
