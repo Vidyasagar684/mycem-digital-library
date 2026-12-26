@@ -13,6 +13,8 @@ window.MYCEM_CONFIG = {
     measurementId: "G-JW3Z1JLCM3"
   },
   analyticsMeasurementId: "G-JW3Z1JLCM3",
+  bookRecommendationUrl: "https://forms.gle/12xXN7p4H1TmcKK18",
+  questionPapersFolderUrl: "https://drive.google.com/drive/folders/12HtKFy_1EmrbPveJWIYhRc18LzCkMN3F?usp=sharing",
   googleSheet: { newArrivalsCsv: "https://docs.google.com/spreadsheets/d/1wAI7l61cH2SsnE3eaGLIkasNKKfSdiSHtSZk6q15XQM/gviz/tq?tqx=out:csv&gid=0", id: "1wAI7l61cH2SsnE3eaGLIkasNKKfSdiSHtSZk6q15XQM", gid: "0", newspaperClippingsCsv: "https://docs.google.com/spreadsheets/d/13qgoF9AIcB3Oa6JDYwehscGT_G0yg04cy0goHQ0jyzg/gviz/tq?tqx=out:csv&gid=0" },
   administrators: ["Librarian@mycem.edu.in", "mycemlibrary80@gmail.com"],
   library: {

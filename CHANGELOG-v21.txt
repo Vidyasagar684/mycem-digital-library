@@ -1,0 +1,14 @@
+MSR-MyCEM Digital Library v21 - Library services and mobile reliability
+
+- Added branded Previous Year Question Papers navigation: department -> semester -> shared Google Drive collection.
+- Added branded Drillbit and Research Paper request pages embedding the existing Google Forms, retaining their current submission backends.
+- Added Assistant Librarian contact details to Ask the Librarian.
+- Kept the existing Suggest a Book page and its exact Google Apps Script/Google Form destination unchanged. The Recommend a Book button remains in its existing location and shares the same destination.
+- Fixed the image fallback function exposure: generated image error handlers can now call it even though app.js is an ES module.
+- Expanded newspaper format detection for common image, PDF and Office file type labels/extensions.
+- Improved Drive image fallback sequence for book covers and clipping images.
+- Updated the service worker to v21, precache the new services page and offer an explicit update activation flow for existing installations.
+
+Question paper note: only the central Drive folder URL is present in the supplied project. After choosing a department and semester, students open that central folder and select the matching subfolder. Individual semester folder URLs can be added when supplied by the library.
+
+Preview note: embedded Google Forms rely on Google's iframe support. A direct-open fallback link is included. Google Drive controls previews for each file type; unsupported formats retain the open/download route.

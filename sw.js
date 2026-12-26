@@ -1,6 +1,6 @@
-const CACHE_NAME = "mycem-library-v19-carousel";
-const APP_FILES = ["./","./index.html","./config.js","./app.js","./manifest.webmanifest","./icon-192.png","./icon-512.png","./mycem-college-logo.webp"];
-self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_FILES)));self.skipWaiting();});
-self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("mycem-library-")&&k!==CACHE_NAME).map(k=>caches.delete(k)))));self.clients.claim();});
-self.addEventListener("message",event=>{if(event.data?.type==="SKIP_WAITING")self.skipWaiting();});
-self.addEventListener("fetch",event=>{const req=event.request;if(req.method!=="GET")return;const url=new URL(req.url);if(url.origin!==self.location.origin)return;event.respondWith((async()=>{try{const res=await fetch(req,{cache:"no-store"});if(res?.ok){const cache=await caches.open(CACHE_NAME);cache.put(req,res.clone());}return res;}catch(e){const cached=await caches.match(req);if(cached)return cached;if(req.mode==="navigate")return caches.match("./index.html");throw e;}})());});
+const CACHE_NAME = "mycem-library-v21-services-media";
+const APP_FILES = ["./","./index.html","./services.html","./config.js","./app.js","./manifest.webmanifest","./icon-192.png","./icon-512.png","./mycem-college-logo.webp"];
+self.addEventListener("install", event => { event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES))); });
+self.addEventListener("activate", event => { event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(k=>k.startsWith("mycem-library-")&&k!==CACHE_NAME).map(k=>caches.delete(k)));await self.clients.claim();})()); });
+self.addEventListener("message", event => { if(event.data?.type==="SKIP_WAITING") self.skipWaiting(); });
+self.addEventListener("fetch", event => { const req=event.request;if(req.method!=="GET")return;const url=new URL(req.url);if(url.origin!==self.location.origin)return;event.respondWith((async()=>{try{const response=await fetch(req,{cache:"no-store"});if(response&&response.ok){const cache=await caches.open(CACHE_NAME);cache.put(req,response.clone()).catch(()=>{});}return response;}catch(error){const cached=await caches.match(req);if(cached)return cached;if(req.mode==="navigate")return caches.match("./index.html");throw error;}})()); });

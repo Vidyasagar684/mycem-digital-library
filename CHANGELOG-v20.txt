@@ -1,0 +1,11 @@
+MSR-MyCEM Digital Library v20 - mobile media and PWA reliability
+
+- Improved Google Drive file ID extraction for common sharing URL formats.
+- Added image preview fallback chain for Drive-hosted covers and clipping images.
+- Newspaper archive now detects image, PDF, Office document, and unknown file formats.
+- PDF, Office, and other non-image Drive files use the Google Drive embedded preview; unsupported previews retain an Open/Download link.
+- Improved mobile clipping preview dimensions and image contain rendering.
+- Added cache-busting requests for published Google Sheets feeds.
+- Bumped service-worker cache version and added periodic update checks.
+
+Important: Google Drive files must be shared as Anyone with the link - Viewer. Google Drive's preview service determines which file formats can be rendered in-browser. If a format is not previewable by Drive, the Open/Download link remains available.

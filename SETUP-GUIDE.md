@@ -109,3 +109,12 @@ The v6 build reads New Arrivals and Newspaper Clippings directly from the two su
 - Recognizes the exact Google Sheets heading `Cover page` in addition to existing cover URL headings.
 - Adds a fallback Google Drive image URL when the thumbnail endpoint fails.
 - Service worker cache bumped to v11.
+\n\n## v20 - mobile media and multi-format clipping previews\n- Book covers and newspaper images use multiple Google Drive preview URL fallbacks.\n- Newspaper clipping rows infer image/PDF/Office formats from File Type and filename extension.\n- PDFs, Office documents, and other non-image files use the Google Drive preview frame when supported; the Open/Download link is always provided.\n- Share each Drive file as Anyone with the link - Viewer. Google Drive cannot preview every file type; unsupported formats remain accessible through Open/Download.\n- Deploy all files together at the GitHub Pages publishing root. Existing installed users should close and reopen the app while online; the updated service worker checks for newer files.\n
+
+## v21 - Branded service pages and update flow
+- Previous Year Question Papers now opens `services.html#previous-year-papers`. Students choose one of the six departments and Semester 1-8, then open the shared Google Drive question-paper folder. The supplied project contains only the central folder URL, not individual department/semester folder URLs; the student selects the matching subfolder inside Drive. If the library later provides each subfolder URL, it can be configured for direct filtered opening.
+- Drillbit and Research Paper Request cards open branded MSR-MyCEM service pages with the existing Google Forms embedded. The original Google Forms remain the submission backends and direct-open links are provided if embedding is blocked.
+- Ask the Librarian now lists Vidyasagar R J and Mr. Mahadewaswamy with their supplied email addresses.
+- Suggest a Book remains unchanged. The Recommend a Book link stays in its existing Make the Library Better card and points to the same canonical URL as Suggest a Book.
+- Deploy all files in the folder, including `services.html`, to the GitHub Pages publishing root. Do not upload only the HTML file.
+- Existing installed PWA users should connect to the internet and reopen the app. A waiting update can be activated using the Update now prompt.

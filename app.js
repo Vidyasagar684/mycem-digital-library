@@ -24,13 +24,50 @@ async function loadContent(){
   if(!window.MYCEM_SHEET_CLIPS_LOADED){const cs=await getDocs(query(collection(db,"clippings"),orderBy("clipDate","desc"),limit(60)));if(cs.size)renderClips(cs.docs.map(s=>({id:s.id,...s.data()})));}
  }catch(e){console.warn("Could not load public content",e);}
 }
-const driveFileId=url=>{const v=String(url||"").trim();try{const u=new URL(v);return u.pathname.match(/\/(?:file|document)\/d\/([\w-]+)/)?.[1]||u.searchParams.get("id")||null;}catch{return v.match(/\/(?:file|document)\/d\/([\w-]+)/)?.[1]||v.match(/[?&]id=([\w-]+)/)?.[1]||null;}};
-const driveImageUrl=url=>{const id=driveFileId(url);return id?`https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w1200`:String(url||"").trim();};
+const driveFileId=url=>{
+ const v=String(url||"").trim();
+ try{const u=new URL(v);return u.pathname.match(/\/(?:file|document|presentation|spreadsheets)\/d\/([\w-]+)/)?.[1]||u.searchParams.get("id")||u.pathname.match(/\/d\/([\w-]+)/)?.[1]||null;}
+ catch{return v.match(/\/(?:file|document|presentation|spreadsheets)\/d\/([\w-]+)/)?.[1]||v.match(/\/d\/([\w-]+)/)?.[1]||v.match(/[?&]id=([\w-]+)/)?.[1]||null;}
+};
+const driveImageUrl=url=>{const id=driveFileId(url);return id?`https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w1600`:String(url||"").trim();};
 const drivePreviewUrl=url=>{const id=driveFileId(url);return id?`https://drive.google.com/file/d/${encodeURIComponent(id)}/preview`:String(url||"").trim();};
+function clippingKind(fileType,url){
+ const declared=String(fileType||"").toLowerCase().trim(),u=String(url||"").toLowerCase().split(/[?#]/)[0];
+ const ext=(u.match(/\.([a-z0-9]{2,6})$/)||[])[1]||"";
+ const imageTypes=["jpg","jpeg","png","gif","webp","bmp","avif","tif","tiff","image/jpeg","image/png","image/webp"];
+ const docTypes=["doc","docx","ppt","pptx","xls","xlsx","odt","ods","odp","rtf"];
+ if(declared.includes("image")||imageTypes.includes(declared)||imageTypes.includes(ext))return "image";
+ if(declared.includes("pdf")||ext==="pdf")return "pdf";
+ if(docTypes.includes(declared)||docTypes.includes(ext)||/(word|document|powerpoint|presentation|excel|spreadsheet|office)/.test(declared))return "document";
+ return "other";
+}
+function imageFallback(img){
+ const id=img.dataset.driveId,original=img.dataset.original;
+ const step=Number(img.dataset.fallbackStep||"0")+1;img.dataset.fallbackStep=String(step);
+ const choices=id?[`https://lh3.googleusercontent.com/d/${encodeURIComponent(id)}`,`https://drive.google.com/uc?export=view&id=${encodeURIComponent(id)}`,`https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w1600`,original]:[original];
+ const next=choices[step-1];if(next&&next!==img.src){img.src=next;return;}
+ img.parentElement.innerHTML='<span class="preview-unavailable">Preview unavailable · Open file</span>';
+}
+// Inline image error handlers in generated cards need this module function on the window.
+window.imageFallback=imageFallback;
+
 let clips=[];
-function renderClips(items){clips=items;const q=($("clipSearch")?.value||"").toLowerCase(),cat=$("clipCategory")?.value||"",filtered=items.filter(d=>(!cat||d.category===cat)&&`${d.title||""} ${d.source||""} ${d.category||""}`.toLowerCase().includes(q)),host=$("clippingGrid");
+function renderClips(items){
+ clips=items;const q=($("clipSearch")?.value||"").toLowerCase(),cat=$("clipCategory")?.value||"",filtered=items.filter(d=>(!cat||d.category===cat)&&`${d.title||""} ${d.source||""} ${d.category||""}`.toLowerCase().includes(q)),host=$("clippingGrid");
  if(!filtered.length){host.innerHTML='<div class="empty-panel"><span>▤</span><b>No matching clippings</b><p>Published clippings will appear here.</p></div>';return;}
- host.innerHTML=filtered.map(d=>{const type=String(d.fileType||"").toLowerCase(),url=String(d.fileUrl||"");const img=type.startsWith("image")||/\.(png|jpe?g|webp)(\?|$)/i.test(url);const pdf=type.includes("pdf")||/\.pdf(\?|$)/i.test(url);const preview=img?`<img src="${esc(driveImageUrl(url))}" alt="${esc(d.title)}" loading="lazy" onerror="this.parentElement.textContent='Image preview unavailable'">`:pdf?`<iframe src="${esc(drivePreviewUrl(url))}" title="${esc(d.title)}" loading="lazy" allow="autoplay"></iframe>`:"▤";return `<article class="clip-card"><div class="clip-preview">${preview}</div><div class="clip-info"><h3>${esc(d.title)}</h3><p>${esc(d.source||"Newspaper")} · ${dateText(d.clipDate)} · ${esc(d.category||"General")}</p><a href="${esc(url||"#")}" target="_blank" rel="noopener">OPEN CLIPPING ↗</a></div></article>`;}).join("");
+ host.innerHTML=filtered.map(d=>{
+  const url=String(d.fileUrl||"").trim(),kind=clippingKind(d.fileType,url),id=driveFileId(url);
+  let preview="";
+  if(kind==="image"){
+   const src=driveImageUrl(url);
+   preview=`<img src="${esc(src)}" data-original="${esc(url)}" data-drive-id="${esc(id||"")}" data-fallback-step="0" alt="${esc(d.title)}" loading="lazy" onerror="imageFallback(this)">`;
+  }else{
+   const src=drivePreviewUrl(url);
+   preview=`<iframe src="${esc(src)}" title="${esc(d.title)}" loading="lazy" allow="autoplay; fullscreen" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+  }
+  const kindLabel=kind==="image"?"Image":kind==="pdf"?"PDF":kind==="document"?"Document":"File";
+  return `<article class="clip-card"><div class="clip-preview ${kind==="image"?"clip-image-preview":"clip-document-preview"}">${preview}</div><div class="clip-info"><h3>${esc(d.title)}</h3><p>${esc(d.source||"Newspaper")} · ${dateText(d.clipDate)} · ${esc(d.category||"General")} · ${kindLabel}</p><a href="${esc(url||"#")}" target="_blank" rel="noopener">OPEN / DOWNLOAD ↗</a></div></article>`;
+ }).join("");
  requestAnimationFrame(()=>centerFirstCard(host,"clip-card"));
 }
 
@@ -42,7 +79,7 @@ function parseCsv(text){
 function parseSheetDate(value){const v=String(value||"").trim();if(!v)return "";const m=v.match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})$/);if(m)return `${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`;const d=new Date(v);return Number.isNaN(d.getTime())?v:d.toISOString().slice(0,10);}
 async function loadSheetClippings(){
  const url=config.googleSheet?.newspaperClippingsCsv;if(!url)return;
- try{const response=await fetch(url,{cache:"no-store"});if(!response.ok)throw Error(`CSV request failed (${response.status})`);const rows=parseCsv(await response.text());if(rows.length<2)throw Error("The published sheet has no clipping rows yet.");
+ try{const response=await fetch(url+(url.includes("?")?"&":"?")+"_="+Date.now(),{cache:"no-store"});if(!response.ok)throw Error(`CSV request failed (${response.status})`);const rows=parseCsv(await response.text());if(rows.length<2)throw Error("The published sheet has no clipping rows yet.");
   const headers=rows[0].map(x=>x.trim().toLowerCase().replace(/[^a-z0-9]/g,""));const idx=(...names)=>headers.findIndex(h=>names.includes(h));
   const col={source:idx("newspapername","newspaper","source"),date:idx("publicationdate","date"),title:idx("headline","title"),category:idx("category"),type:idx("filetype"),url:idx("googledrivepdflink","fileurl","pdflink")};
   if(col.title<0||col.url<0)throw Error("CSV headers must include Headline and Google Drive PDF Link.");
@@ -70,19 +107,19 @@ if(config.analyticsMeasurementId&&/^G-[A-Z0-9]+$/i.test(config.analyticsMeasurem
 async function loadNewArrivals(){
  const host=$("newArrivalsGrid"),sheet=config.googleSheet||{};if(!host||!sheet.id)return;
  const url=sheet.newArrivalsCsv||`https://docs.google.com/spreadsheets/d/${encodeURIComponent(sheet.id)}/gviz/tq?tqx=out:csv&gid=${encodeURIComponent(sheet.gid||"0")}`;
- try{const response=await fetch(url,{cache:"no-store"});if(!response.ok)throw Error(`Sheet request failed (${response.status})`);const rows=parseCsv(await response.text());if(rows.length<2)throw Error("No book rows found");
+ try{const response=await fetch(url+(url.includes("?")?"&":"?")+"_="+Date.now(),{cache:"no-store"});if(!response.ok)throw Error(`Sheet request failed (${response.status})`);const rows=parseCsv(await response.text());if(rows.length<2)throw Error("No book rows found");
   const heads=rows[0].map(x=>String(x).toLowerCase().replace(/[^a-z0-9]/g,""));const col=(...a)=>heads.findIndex(x=>a.includes(x));
   const c={title:col("title","booktitle","bookname"),author:col("author","authors"),dept:col("department","branch","section"),acc:col("accessionno","accessionnumber","accession"),date:col("date","arrivaldate","dateofaddition","dateadded"),cover:col("coverpagelink","coverpageurl","coverpage","bookcover","coverimage","imageurl","coverurl","cover")};
   if(c.title<0)throw Error("Add a Title or Book Title column to the first row");
   const books=rows.slice(1).filter(r=>r.some(x=>String(x).trim())).map(r=>({title:r[c.title]||"",author:c.author>=0?r[c.author]:"",dept:c.dept>=0?r[c.dept]:"",acc:c.acc>=0?r[c.acc]:"",date:c.date>=0?r[c.date]:"",cover:c.cover>=0?r[c.cover]:""})).filter(x=>x.title).reverse();
   if(!books.length)throw Error("No book entries available");
-  host.innerHTML=books.slice(0,12).map(b=>{const cover=b.cover?driveImageUrl(b.cover):"";const meta=[b.author,b.dept,b.acc?`Accession: ${b.acc}`:"",b.date].filter(Boolean).join(" · ");return `<article class="book-card"><div class="book-cover">${cover?`<img src="${esc(cover)}" alt="Cover of ${esc(b.title)}" loading="lazy" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';const id=(this.src.match(/[?&]id=([^&]+)/)||[])[1];if(id){this.src='https://drive.google.com/uc?export=view&id='+id;return;}}this.parentElement.textContent='▤'">`:"▤"}</div><div class="book-info"><h3>${esc(b.title)}</h3><p>${esc(meta||"Recently added to the library")}</p></div></article>`;}).join("");
+  host.innerHTML=books.slice(0,12).map(b=>{const cover=b.cover?driveImageUrl(b.cover):"";const meta=[b.author,b.dept,b.acc?`Accession: ${b.acc}`:"",b.date].filter(Boolean).join(" · ");return `<article class="book-card"><div class="book-cover">${cover?`<img src="${esc(cover)}" alt="Cover of ${esc(b.title)}" loading="lazy" data-original="${esc(b.cover)}" data-drive-id="${esc(driveFileId(b.cover)||"")}" data-fallback-step="0" onerror="imageFallback(this)">`:"▤"}</div><div class="book-info"><h3>${esc(b.title)}</h3><p>${esc(meta||"Recently added to the library")}</p></div></article>`;}).join("");
   requestAnimationFrame(()=>centerFirstCard(host,"book-card"));
   msg("arrivalsFeedStatus",`${books.length} book(s) loaded. Showing the latest ${Math.min(12,books.length)}.`);
  }catch(e){console.warn("New Arrivals feed unavailable",e);msg("arrivalsFeedStatus","New Arrivals could not be loaded. Ensure the Google Sheet is viewable and its first row includes a Title / Book Title column.");host.innerHTML='<div class="empty-panel"><span>▤</span><b>New Arrivals temporarily unavailable</b><p>Use the Open New Arrivals link above to view the register.</p></div>';}
 }
 function setupAnalytics(){const id=config.analyticsMeasurementId||config.firebase?.measurementId;if(!id||!/^G-[A-Z0-9]+$/i.test(id))return;const sc=document.createElement("script");sc.async=true;sc.src=`https://www.googletagmanager.com/gtag/js?id=${id}`;document.head.appendChild(sc);window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments);};window.gtag("js",new Date());window.gtag("config",id,{send_page_view:true});const track=()=>{const section=location.hash.slice(1)||"home";window.gtag("event","page_view",{page_title:document.title,page_location:location.href,page_path:location.pathname+location.search+location.hash,page_section:section});window.gtag("event","library_section_view",{section_name:section});};window.addEventListener("hashchange",track);document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",()=>window.gtag("event","library_navigation",{section_name:a.getAttribute("href").slice(1),link_text:(a.innerText||"").trim().slice(0,80)})));}
-if("serviceWorker" in navigator){window.addEventListener("load",async()=>{try{const reg=await navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"});reg.update().catch(()=>{});window.addEventListener("focus",()=>reg.update().catch(()=>{}));const banner=$("updateBanner");const show=()=>{if(reg.waiting&&banner)banner.style.display="flex";};show();reg.addEventListener("updatefound",()=>{const w=reg.installing;w?.addEventListener("statechange",()=>{if(w.state==="installed"&&navigator.serviceWorker.controller)show();});});$("updateNow")?.addEventListener("click",()=>reg.waiting?reg.waiting.postMessage({type:"SKIP_WAITING"}):location.reload());let refreshing=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!refreshing){refreshing=true;location.reload();}});}catch(e){console.warn("Service worker registration failed",e);}});}
+if("serviceWorker" in navigator){window.addEventListener("load",async()=>{try{const reg=await navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"});reg.update().catch(()=>{});window.addEventListener("focus",()=>reg.update().catch(()=>{}));window.addEventListener("pageshow",()=>reg.update().catch(()=>{}));setInterval(()=>reg.update().catch(()=>{}),5*60*1000);const banner=$("updateBanner");const show=()=>{if(reg.waiting&&banner)banner.style.display="flex";};show();reg.addEventListener("updatefound",()=>{const w=reg.installing;w?.addEventListener("statechange",()=>{if(w.state==="installed"&&navigator.serviceWorker.controller)show();});});$("updateNow")?.addEventListener("click",()=>reg.waiting?reg.waiting.postMessage({type:"SKIP_WAITING"}):location.reload());let refreshing=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!refreshing){refreshing=true;location.reload();}});}catch(e){console.warn("Service worker registration failed",e);}});}
 
 // Reliable 3D cover-flow: calculate movement from live geometry, not offsetLeft.
 function getRailCards(rail,selector){return rail?[...rail.querySelectorAll(`.${selector}`)]:[];}
@@ -92,6 +129,8 @@ function moveRail(rail,selector,direction){const cards=getRailCards(rail,selecto
 function setupCoverflow(rail,selector,prevId,nextId){if(!rail)return;let raf=0;const refresh=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>updateCoverflow(rail,selector));};rail.addEventListener("scroll",refresh,{passive:true});window.addEventListener("resize",refresh);rail.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();moveRail(rail,selector,1);}if(e.key==="ArrowLeft"){e.preventDefault();moveRail(rail,selector,-1);}});$(prevId)?.addEventListener("click",e=>{e.preventDefault();moveRail(rail,selector,-1);});$(nextId)?.addEventListener("click",e=>{e.preventDefault();moveRail(rail,selector,1);});refresh();}
 setupCoverflow($("newArrivalsGrid"),"book-card","arrivalPrev","arrivalNext");setupCoverflow($("clippingGrid"),"clip-card","clipPrev","clipNext");
 
+const bookFormUrl=config.bookRecommendationUrl||"https://forms.gle/12xXN7p4H1TmcKK18";
+document.querySelectorAll('a[href="https://forms.gle/12xXN7p4H1TmcKK18"]').forEach(a=>{a.href=bookFormUrl;});
 loadNewArrivals();
 setupAnalytics();
 loadContent();
