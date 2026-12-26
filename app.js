@@ -129,8 +129,8 @@ function moveRail(rail,selector,direction){const cards=getRailCards(rail,selecto
 function setupCoverflow(rail,selector,prevId,nextId){if(!rail)return;let raf=0;const refresh=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>updateCoverflow(rail,selector));};rail.addEventListener("scroll",refresh,{passive:true});window.addEventListener("resize",refresh);rail.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();moveRail(rail,selector,1);}if(e.key==="ArrowLeft"){e.preventDefault();moveRail(rail,selector,-1);}});$(prevId)?.addEventListener("click",e=>{e.preventDefault();moveRail(rail,selector,-1);});$(nextId)?.addEventListener("click",e=>{e.preventDefault();moveRail(rail,selector,1);});refresh();}
 setupCoverflow($("newArrivalsGrid"),"book-card","arrivalPrev","arrivalNext");setupCoverflow($("clippingGrid"),"clip-card","clipPrev","clipNext");
 
-const bookFormUrl=config.bookRecommendationUrl||"https://forms.gle/12xXN7p4H1TmcKK18";
-document.querySelectorAll('a[href="https://forms.gle/12xXN7p4H1TmcKK18"]').forEach(a=>{a.href=bookFormUrl;});
+const bookFormUrl=config.bookRecommendationUrl||"https://script.google.com/macros/s/AKfycbx1h7QPJofJZr3MSVnyMFBGyckWQRpR4mW_dDgnAp1e3nCG1doUZJAKJLGztFamwF2bsA/exec";
+document.querySelectorAll('a[href="https://script.google.com/macros/s/AKfycbx1h7QPJofJZr3MSVnyMFBGyckWQRpR4mW_dDgnAp1e3nCG1doUZJAKJLGztFamwF2bsA/exec"]').forEach(a=>{a.href=bookFormUrl;});
 loadNewArrivals();
 setupAnalytics();
 loadContent();

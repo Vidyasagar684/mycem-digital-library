@@ -1,0 +1,11 @@
+MSR-MyCEM Digital Library — v23 update
+
+1. Previous Year Question Papers now use the department and semester URLs supplied in the uploaded spreadsheet.
+2. First Year (All Courses) opens the common first-year folder.
+3. Mathematics, Physics, Common Subjects and Chemistry open their combined all-semester folders.
+4. Computer Science Engineering, Mechanical Engineering, Electronics and Communication Engineering, and Civil Engineering show only the semester folders supplied (3rd–8th).
+5. The old central-folder fallback has been removed from the Previous Year Papers selector.
+6. Both Suggest a Book / Recommend a Book buttons retain the Apps Script URL supplied by the user in v22.
+7. Service-worker cache name bumped to v23.
+
+Note: The spreadsheet did not provide individual 1st/2nd semester links for the four engineering departments. The common first-year folder is presented as a separate option, exactly as indicated in the spreadsheet. Google Drive access depends on the sharing permissions of each folder.

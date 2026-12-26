@@ -1,0 +1,7 @@
+MSR-MyCEM Digital Library v22 - book recommendation link correction
+
+- Updated the Suggest a Book button to the exact Google Apps Script URL supplied by the librarian.
+- Updated the Recommend a Book button under Make the Library Better to the same exact URL.
+- Kept both buttons in their existing locations and preserved the existing Suggest a Book page design and backend.
+- Updated the PWA cache version so installed users can receive the changed files.
+- Previous Year Question Papers still needs individual department/semester folder URLs to open the exact selected folder; the supplied project currently contains only the central Drive folder URL.

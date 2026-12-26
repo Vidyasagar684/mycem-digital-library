@@ -1,0 +1,11 @@
+MSR-MyCEM Digital Library — v23 deployment
+
+1. Extract this ZIP.
+2. Open the folder MSR-MyCEM_Digital_Library_v23.
+3. Upload the CONTENTS of this folder to the same GitHub Pages publishing folder where the existing index.html is located. Replace the old files when prompted.
+4. Commit the changes to the repository.
+5. Open the live website and refresh. If an older installed PWA still shows cached content, open the website online once and refresh/relaunch it so the v23 service worker can activate.
+
+The ZIP preserves the existing app files and branding. It updates Previous Year Question Papers links from the spreadsheet and retains the exact Apps Script destination for both book suggestion buttons.
+
+Important: First-year papers are provided as one common folder for all courses. The spreadsheet does not provide separate 1st/2nd semester folders for the four engineering departments; those are not fabricated. Drive folders must be shared with the intended viewers for access.

@@ -1,4 +1,4 @@
-const CACHE_NAME = "mycem-library-v21-services-media";
+const CACHE_NAME = "mycem-library-v23-department-question-papers";
 const APP_FILES = ["./","./index.html","./services.html","./config.js","./app.js","./manifest.webmanifest","./icon-192.png","./icon-512.png","./mycem-college-logo.webp"];
 self.addEventListener("install", event => { event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES))); });
 self.addEventListener("activate", event => { event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(k=>k.startsWith("mycem-library-")&&k!==CACHE_NAME).map(k=>caches.delete(k)));await self.clients.claim();})()); });
